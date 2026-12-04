@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f6ef"><title>ESL Quest · Your English Adventure</title>
+<style>
+:root{--ink:#25233d;--muted:#5e596a;--line:#d9d4e4;--purple:#5135a1;--lilac:#ede6fd;--paper:#f8f6ef;--green:#096448;--mint:#e2f5eb;--yellow:#ffdb73;--red:#8a3438}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7356c8;outline-offset:3px}h1,h2,h3,p{margin:0}button{border:1px solid var(--line);border-radius:11px;background:white;font-weight:650}button:hover:enabled{border-color:var(--purple)}.wrap{max-width:1100px;margin:auto;padding:0 24px 48px}.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:21px;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}.mark{width:28px;height:28px;display:inline-block;background:var(--purple);clip-path:polygon(50% 0,64% 35%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 35%)}.partner{display:flex;gap:7px;align-items:center;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700}.connect-mark{width:24px;height:24px;background:white url(data:image/png;base64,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) center/contain no-repeat;border-radius:5px}.hero{background:#e8dfff;border:1px solid #cfc0ed;border-radius:22px;margin-top:24px;padding:clamp(23px,4vw,48px);display:grid;grid-template-columns:1fr minmax(190px,235px);align-items:center;gap:28px}.hero h1{font:700 clamp(38px,5.1vw,64px)/1.01 Georgia,serif;letter-spacing:-.055em;max-width:650px}.hero p{margin:15px 0 20px;max-width:54ch}.primary,.secondary{padding:10px 17px;border-radius:10px}.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover:enabled{background:#43365a}.secondary{background:white}.tally{padding:20px;border:1px solid #d6c6ed;border-radius:15px;background:#faf7ff}.tally small,.meta{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:.04em}.tally strong{display:block;font:700 40px/1.3 Georgia,serif}.tally span{font-size:13px;color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px}.sectionhead h2{font:700 32px Georgia,serif;letter-spacing:-.04em}.rules{background:#fffaf0;border:1px solid #e1d8c0;border-radius:12px;padding:9px 14px;margin-bottom:16px;font-size:14px}.rules summary{cursor:pointer;font-weight:750}.rules p{padding:8px 0 3px;max-width:78ch}.path{display:grid;gap:13px}.level{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px}.levelhead,.row,.foot,.metrics{display:flex;align-items:center;justify-content:space-between;gap:12px}.levelhead{justify-content:flex-start}.levelhead .secondary{margin-left:auto}.badge{display:grid;place-items:center;min-width:50px;height:50px;border-radius:13px;font-size:21px;font-weight:850;background:var(--tint,var(--lilac))}.level h3{font-size:19px;letter-spacing:-.035em}.level p,.sub{color:var(--muted);font-size:14px}.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;border-top:1px solid #eeeaf1;margin-top:13px;padding-top:13px}.step{text-align:left;padding:7px 9px;font-size:11px;min-height:48px}.step span{display:block;font-size:13px}.step:disabled{background:#f6f5f7;color:#746e7c;border-color:#ebe9ef}.step.current{background:var(--lilac);border-color:#b4a1db}.step.done{background:var(--mint);border-color:#acd4c1}
+dialog{color:var(--ink);padding:0;border:1px solid #c7bed7;border-radius:22px;width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 28px);box-shadow:0 18px 70px #21123344}dialog::backdrop{background:#1b172bb3}dialog .inside{padding:clamp(19px,4vw,32px)}.close{width:36px;height:36px;border-radius:50%;font-size:23px;line-height:1}.meter{height:6px;border-radius:5px;background:#eae5f1;margin:14px 0 20px;overflow:hidden}.meter i{height:100%;display:block;background:var(--purple)}.kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:750}.tag{border-radius:999px;background:var(--lilac);color:var(--purple);padding:4px 11px}.points{color:var(--purple)}.title{font:700 clamp(24px,4vw,31px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:12px 0 16px}.context{background:#f7f5fa;border-left:3px solid #ae95d6;padding:13px 15px;border-radius:0 10px 10px 0;line-height:1.55;margin-bottom:14px}.options,.levels{display:grid;gap:8px}.option{display:flex;align-items:center;gap:12px;padding:10px 13px;text-align:left;font-weight:550;min-height:46px}.letter{display:grid;place-items:center;min-width:27px;height:27px;border-radius:6px;background:#f1eef5;font-size:13px}.option.correct{background:var(--mint);border-color:#79b397}.option.miss{background:#faeeef;border-color:#cb9a9d}.feedback{padding:12px 14px;border-radius:10px;margin-top:14px;background:#fff2cf;font-size:14px}.feedback.good{background:var(--mint)}.feedback.bad{background:#faeeee}.feedback:empty{display:none}.foot{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;flex-wrap:wrap;font-size:13px}.levels{grid-template-columns:repeat(2,1fr);margin-top:20px}.levels button{text-align:left;padding:12px}.levels button small{display:block;color:var(--muted)}.entry,select{border:1px solid #a69ab8;border-radius:9px;padding:10px;background:white;max-width:100%}.entry{display:block;width:100%;margin:5px 0 12px}.matchrow{display:grid;grid-template-columns:minmax(85px,.65fr) minmax(0,1.35fr);gap:8px;align-items:center;margin-bottom:8px}.matchrow label{font-weight:650}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bank,.tray{display:flex;flex-wrap:wrap;gap:6px}.tray{min-height:55px;align-content:center;border:1px dashed #aa98c0;background:#faf7ff;border-radius:10px;padding:8px;margin:9px 0}.chip{padding:6px 11px}.chip:disabled{opacity:.42}.sound{margin:0 0 12px}.sound button{margin:0 6px 6px 0}.resultscore{font:700 52px/1.2 Georgia,serif;color:var(--purple)}.resultlist{padding-left:22px;font-size:14px}.resultlist li{padding-bottom:9px}.resultlist li span{display:block;color:var(--muted)}.metrics{align-items:flex-start;justify-content:flex-start;gap:20px;flex-wrap:wrap;margin:15px 0}.metrics b{display:block}.note{font-size:13px;color:var(--muted);margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}@media(max-width:700px){.hero{grid-template-columns:1fr;gap:17px}.tally{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px}.tally strong{font-size:24px}.steps{grid-template-columns:repeat(4,1fr)}.wrap{padding:0 12px 34px}}@media(max-width:470px){.levelhead{flex-wrap:wrap}.levelhead>div{flex:1}.levelhead .secondary{font-size:13px;padding:7px 10px}.level p{font-size:12px}.step{padding:5px}.matchrow{grid-template-columns:1fr}.foot .primary{margin-left:auto}}
+</style></head>
+<body><main class="wrap"><header class="top"><div class="brand"><i class="mark" aria-hidden="true"></i> ESL Quest</div><a class="partner" href="https://www.eslconnect.net/" target="_blank" rel="noopener noreferrer"><i class="connect-mark"></i>ESL Connect ↗</a></header>
+<section class="hero"><div><h1>Your English adventure</h1><p>Choose your level and work through eight stages. Each stage has ten challenges, from quick vocabulary checks to sentence transformations.</p><button class="primary" id="choose">Choose a level</button></div><div class="tally"><small>Quest points</small><strong id="total">0</strong><span id="completed"></span></div></section>
+<div class="sectionhead"><h2>Level path</h2></div><details class="rules"><summary>How scoring works</summary><p>Each stage is worth 100 points. Solve a question on your first try for full points, or on your second for half. Each matching pair is scored separately. All ten questions count toward stage completion. Your best finished score for each stage counts toward your quest total.</p></details><div class="path" id="path"></div></main>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="inside"><div class="row"><h2 id="pickTitle">Choose your level</h2><button class="close" aria-label="Close level picker">×</button></div><p class="sub">Start a course or continue where you left off.</p><div class="levels" id="levels"></div></div></dialog>
+<dialog id="lesson" aria-labelledby="title"><div class="inside"><div class="row"><b id="lessonLabel"></b><button class="close" aria-label="Leave stage">×</button></div><div id="play"><div class="meter"><i id="bar"></i></div><div class="kicker"><span class="tag" id="type"></span><span class="points" id="value"></span></div></div><h2 class="title" id="title" tabindex="-1"></h2><div id="area"></div><div class="feedback" id="feedback" role="status"></div><div class="foot"><span id="counter"></span><button class="primary" id="next" hidden>Continue →</button></div></div></dialog>
+<script>
+const levelInfo={A1:['Starter Village','Greetings, basic verbs, family and everyday objects.'],A2:['City Explorer','Past tense, travel, shopping and daily routines.'],B1:['Sky Academy','Opinions, modal verbs, stories and phrasal verbs.'],B2:['Crystal Kingdom','Complex grammar, formal language and debate.'],C1:['Master Summit','Advanced vocabulary, idioms and precise expression.'],C2:['Fluency Citadel','Near-native precision, rhetoric, nuance and sophisticated expression.']};
+const stepNames=['Basics 1','Basics 2','Grammar 1','Vocabulary 1','Grammar 2','Vocabulary 2','Mixed Review','Checkpoint'];
+const vocab={A1:[['apple','a fruit'],['chair','something you sit on'],['teacher','a person who teaches'],['kitchen','a room for cooking'],['happy','feeling pleased'],['morning','the first part of the day'],['brother','a male sibling'],['window','an opening with glass']],A2:[['crowded','full of people'],['journey','a trip'],['receipt','proof of purchase'],['neighbour','a person living nearby'],['borrow','take temporarily'],['appointment','an arranged meeting'],['comfortable','pleasant to use'],['directions','information about where to go']],B1:[['reliable','trustworthy'],['encourage','give support'],['achievement','something you succeeded in'],['challenge','a difficult task'],['opinion','what you think'],['research','careful study'],['improve','become better'],['solution','an answer to a problem']],B2:[['compelling','very convincing or interesting'],['nuance','a slight difference in meaning'],['regarded','considered'],['insight','deep understanding'],['contrast','clear difference'],['sustain','continue for a long time'],['evidence','facts that support an idea'],['assumption','something accepted without proof']],C1:[['meticulous','very careful and precise'],['coherent','clear and logical'],['deemed','considered or judged'],['subtle','not obvious'],['inadvertently','without intending to'],['plausible','seeming reasonable'],['advocate','support publicly'],['constraint','a limitation']],C2:[['perspicacious','quick to understand complex matters'],['equivocal','open to more than one interpretation'],['trenchant','forceful and sharply expressed'],['circumscribe','restrict within limits'],['inexorable','impossible to stop or prevent'],['disabuse','free someone from a mistaken belief'],['sagacious','showing sound judgement'],['prevaricate','avoid telling the truth directly']]};
+const phrases={A1:['I am learning English','She lives in Italy','We play football today','This is my brother','They have a small house','He likes cold weather','The cat is very cute','I study every morning'],A2:['Yesterday I went to school','She has lived here since May','We are going to travel tomorrow','This bag is cheaper than that one','They were watching a film','I have never visited London','Could you open the window','He usually walks to work'],B1:['If it rains we will stay home','You should speak to your teacher','I have already finished my homework','She used to live near here','The book was written in English','He gave up after two attempts','I wish I knew the answer','Although she was tired she kept working'],B2:['Hardly had I arrived when it started','The report will have been completed by Friday','I wish I had more free time','Despite being late he remained calm','The proposal was widely regarded as impractical','Had I known I would have called','She denied having seen the document','The results were far more compelling than expected'],C1:['Were it not for her help we would have failed','Not only did he apologise but he also paid','His explanation does not hold water','The evidence was deemed insufficient','Rarely have we witnessed such rapid change','The policy may inadvertently widen the gap','Her argument was coherent and meticulously structured','He played devil\'s advocate during the discussion'],C2:['Perspicacious though she was she overlooked one crucial detail','The minister gave an equivocal response to the allegation','His trenchant critique exposed the argument\'s central flaw','The new regulations circumscribe the authority of the committee','The inexorable decline could no longer be disguised','She sought to disabuse them of their mistaken assumptions','His sagacious intervention prevented a costly dispute','Pressed for an answer the witness continued to prevaricate']};
+const gaps={A1:[['I ___ a student.',['am','is','are'],'am'],['She ___ in Italy.',['live','lives','living'],'lives'],['We ___ football today.',['play','plays','playing'],'play'],['This ___ my brother.',['am','is','are'],'is'],['They ___ a small house.',['has','have','having'],'have'],['He ___ cold weather.',['like','likes','liking'],'likes'],['The cat ___ very cute.',['am','is','are'],'is'],['I study ___ morning.',['every','many','much'],'every']],A2:[['Yesterday I ___ to school.',['go','went','gone'],'went'],['She has lived here ___ May.',['for','since','from'],'since'],['We are going ___ travel tomorrow.',['to','for','at'],'to'],['This bag is ___ than that one.',['cheap','cheaper','cheapest'],'cheaper'],['At eight last night, they ___ watching a film.',['was','were','is'],'were'],['I have ___ visited London, not even once.',['never','yet','just'],'never'],['Make a polite request: “___ you open the window, please?”',['Could','Did','Should to'],'Could'],['He usually walks from home ___ work.',['to','of','by'],'to']],B1:[['If it rains, we ___ stay home.',['will','would','did'],'will'],['You ___ speak to your teacher.',['should','used','might to'],'should'],['I have ___ finished my homework.',['already','ago','last'],'already'],['She used ___ live near here.',['to','for','at'],'to'],['The book was ___ in English.',['write','wrote','written'],'written'],['He stopped trying: he gave ___ after two attempts.',['up','on','away'],'up'],['I wish I ___ the answer.',['know','knew','known'],'knew'],['___ tired, she kept working.',['Although','Because of','In spite of'],'Although']],B2:[['Hardly ___ I arrived when it started.',['had','have','did'],'had'],['The report will have been completed ___ Friday.',['by','until','at'],'by'],['I wish I ___ more free time.',['had','have','will have'],'had'],['Despite ___ late, he remained calm.',['being','to be','was'],'being'],['The proposal was widely ___ as impractical.',['regarded','regarding','regards'],'regarded'],['Had I known, I ___ have called.',['would','will','did'],'would'],['She denied ___ seen the document.',['having','to have','has'],'having'],['The results were far more ___ than expected.',['compelling','compelled','compel'],'compelling']],C1:[['Were it not for her help, we ___ have failed.',['would','will','did'],'would'],['Not only ___ he apologise, but he also paid.',['did','had','was'],'did'],['His explanation does not ___ water.',['hold','keep','carry'],'hold'],['The evidence was ___ insufficient.',['deemed','thought as','regarded to'],'deemed'],['Rarely ___ we witnessed such rapid change.',['have','did','were'],'have'],['The policy may ___ widen the gap.',['inadvertently','inadvertent','inadvertence'],'inadvertently'],['Her argument was ___ and precise.',['coherent','coherently','coherence'],'coherent'],['He played devil\'s ___ during the discussion.',['advocate','supporter','lawyer'],'advocate']],C2:[['Perspicacious ___ she was, she overlooked one detail.',['though','despite','however'],'though'],['The minister gave an ___ response.',['equivocal','equivocally','equivocation'],'equivocal'],['His ___ critique exposed the flaw.',['trenchant','trenchantly','trenchancy'],'trenchant'],['The rules ___ the committee\'s authority.',['circumscribe','circumscribes','circumscribing'],'circumscribe'],['The decline appeared ___.',['inexorable','inexorably','inexorability'],'inexorable'],['She tried to ___ them of that belief.',['disabuse','abuse','misuse'],'disabuse'],['His ___ intervention prevented a dispute.',['sagacious','sagaciously','sagacity'],'sagacious'],['The witness continued to ___.',['prevaricate','prevarication','prevaricatingly'],'prevaricate']]};
+const language = {
+ "A1": [
+  [
+   [
+    "“Nice to meet you.”",
+    "Nice to meet you too.",
+    "I’m twenty.",
+    "It’s on the desk."
+   ],
+   [
+    "one apple → two ___",
+    "apples"
+   ],
+   [
+    "She «are» my friend.",
+    "is"
+   ],
+   [
+    "I am from Italy. → I ___ from Italy. (COME)",
+    "come"
+   ]
+  ],
+  [
+   [
+    "“Can I sit here?”",
+    "Yes, of course.",
+    "At seven o’clock.",
+    "It’s a red chair."
+   ],
+   [
+    "one box → three ___",
+    "boxes"
+   ],
+   [
+    "They «is» in the garden.",
+    "are"
+   ],
+   [
+    "This bag belongs to me. → This is ___ bag. (MY)",
+    "my"
+   ]
+  ],
+  [
+   [
+    "“What does your dad do?”",
+    "He’s a teacher.",
+    "He’s in the kitchen.",
+    "He’s forty."
+   ],
+   [
+    "My aunt ___ English at school. (TEACH)",
+    "teaches"
+   ],
+   [
+    "I have «a» orange.",
+    "an"
+   ],
+   [
+    "My mother’s sister is Rosa. → Rosa is my ___. (AUNT)",
+    "aunt"
+   ]
+  ],
+  [
+   [
+    "“Where is my cup?”",
+    "On the kitchen table.",
+    "It’s half past two.",
+    "I’m fine, thanks."
+   ],
+   [
+    "one tomato → four ___",
+    "tomatoes"
+   ],
+   [
+    "These «is» our plates.",
+    "are"
+   ],
+   [
+    "Two chairs are in the kitchen. → There ___ two chairs in the kitchen. (BE)",
+    "are"
+   ]
+  ],
+  [
+   [
+    "“How are you today?”",
+    "I’m very well, thanks.",
+    "My name’s Lucy.",
+    "It’s Thursday."
+   ],
+   [
+    "My sister ___ two dogs. (HAVE)",
+    "has"
+   ],
+   [
+    "He «like» this song.",
+    "likes"
+   ],
+   [
+    "This is Anna’s bike. → This bike belongs ___ Anna. (TO)",
+    "to"
+   ]
+  ],
+  [
+   [
+    "“What time is breakfast?”",
+    "At eight o’clock.",
+    "In December.",
+    "On the table."
+   ],
+   [
+    "one child → two ___",
+    "children"
+   ],
+   [
+    "We go to school «in» Monday.",
+    "on"
+   ],
+   [
+    "It is seven thirty. → It is half ___ seven. (PAST)",
+    "past"
+   ]
+  ],
+  [
+   [
+    "“Who’s that boy?”",
+    "He’s my brother.",
+    "He’s at home.",
+    "It’s five euros."
+   ],
+   [
+    "one baby → two ___",
+    "babies"
+   ],
+   [
+    "My parents «has» a car.",
+    "have"
+   ],
+   [
+    "Ben is my father’s father. → Ben is my ___. (GRANDFATHER)",
+    "grandfather",
+    "granddad",
+    "grandad",
+    "grandpa"
+   ]
+  ],
+  [
+   [
+    "“Is the window open?”",
+    "Yes, it is.",
+    "Yes, they do.",
+    "Yes, I have."
+   ],
+   [
+    "one glass → six ___",
+    "glasses"
+   ],
+   [
+    "There «are» a window in my room.",
+    "is"
+   ],
+   [
+    "The door is closed. → The door is ___ open. (NOT)",
+    "not"
+   ]
+  ]
+ ],
+ "A2": [
+  [
+   [
+    "“Did you enjoy your trip?”",
+    "Yes, the journey was lovely.",
+    "Yes, I leave tomorrow.",
+    "Yes, it’s platform two."
+   ],
+   [
+    "Last night we ___ the early bus. (TAKE)",
+    "took"
+   ],
+   [
+    "Yesterday she «buy» a map.",
+    "bought"
+   ],
+   [
+    "We walked to the station. → We went to the station ___. (FOOT)",
+    "on foot"
+   ]
+  ],
+  [
+   [
+    "“Could I try this jacket on?”",
+    "Sure. The changing room is over there.",
+    "It’s open until six.",
+    "I paid by card."
+   ],
+   [
+    "This road is ___ than ours. (BUSY)",
+    "busier"
+   ],
+   [
+    "I have lived here «for» April.",
+    "since"
+   ],
+   [
+    "I moved here two years ago and still live here. → I have lived here ___ two years. (FOR)",
+    "for"
+   ]
+  ],
+  [
+   [
+    "“How was the journey?”",
+    "It was long but comfortable.",
+    "At the ticket office.",
+    "Tomorrow at noon."
+   ],
+   [
+    "Yesterday Jo ___ her ticket at home. (LEAVE)",
+    "left"
+   ],
+   [
+    "We are going «for» visit our cousins.",
+    "to"
+   ],
+   [
+    "Our bus was late. → Our bus did not arrive ___. (TIME)",
+    "on time"
+   ]
+  ],
+  [
+   [
+    "“Would you like to come for lunch?”",
+    "I’d love to. What time?",
+    "I’d like the bill, please.",
+    "The lunch was delicious yesterday."
+   ],
+   [
+    "That sofa is ___ than this chair. (SOFT)",
+    "softer"
+   ],
+   [
+    "Your bag is heavier «that» mine.",
+    "than"
+   ],
+   [
+    "My flat is smaller than yours. → Your flat is ___ than mine. (BIG)",
+    "bigger"
+   ]
+  ],
+  [
+   [
+    "“Can I borrow your umbrella?”",
+    "Of course. Bring it back tomorrow.",
+    "Yes, it rained last night.",
+    "The umbrella is blue and white."
+   ],
+   [
+    "At eight last night we were ___ dinner. (MAKE)",
+    "making"
+   ],
+   [
+    "They «was» waiting outside.",
+    "were"
+   ],
+   [
+    "I gave Jo my pen for the day. → Jo ___ my pen for the day. (BORROW)",
+    "borrowed"
+   ]
+  ],
+  [
+   [
+    "“Could we change my appointment?”",
+    "Certainly. Is Friday morning better?",
+    "Yes, it took an hour.",
+    "The appointment was yesterday."
+   ],
+   [
+    "Have you ever ___ to Spain? (BE)",
+    "been"
+   ],
+   [
+    "We haven’t finished «already».",
+    "yet"
+   ],
+   [
+    "This is my first visit to York. → I have ___ visited York before. (NEVER)",
+    "never"
+   ]
+  ],
+  [
+   [
+    "“Would you mind closing the door?”",
+    "Of course. I’ll close it now.",
+    "No, I don’t know where he lives.",
+    "It opens at nine on Sundays."
+   ],
+   [
+    "Of the three seats, this is the ___. (CHEAP)",
+    "cheapest"
+   ],
+   [
+    "Could you «opened» the window?",
+    "open"
+   ],
+   [
+    "The chair costs less than the sofa. → The chair is ___ than the sofa. (CHEAP)",
+    "cheaper"
+   ]
+  ],
+  [
+   [
+    "“Excuse me, how do I get to the bank?”",
+    "Turn right at the lights.",
+    "It closes at four.",
+    "I need a new card."
+   ],
+   [
+    "Mia usually ___ to work. (CYCLE)",
+    "cycles"
+   ],
+   [
+    "He goes to work «with» bus.",
+    "by"
+   ],
+   [
+    "The park is on your left after the bridge. → Cross the bridge. The park will be ___ left. (YOUR)",
+    "on your"
+   ]
+  ]
+ ],
+ "B1": [
+  [
+   [
+    "“I’m worried about speaking in class.”",
+    "Why don’t we practise together?",
+    "It was on the timetable.",
+    "I’ve already handed it in."
+   ],
+   [
+    "You can trust him. He’s very ___. (RELY)",
+    "reliable"
+   ],
+   [
+    "If she «called» tomorrow, I will let you know.",
+    "calls"
+   ],
+   [
+    "We’ll stay in unless it stops raining. → We’ll stay in if it ___ raining. (KEEP)",
+    "keeps",
+    "keeps on"
+   ]
+  ],
+  [
+   [
+    "“I finally passed my driving test!”",
+    "Well done! You worked hard for it.",
+    "Never mind. Try again.",
+    "I hope you pass it next time."
+   ],
+   [
+    "My coach gave me plenty of ___. (ENCOURAGE)",
+    "encouragement"
+   ],
+   [
+    "You should «to speak» to your tutor.",
+    "speak"
+   ],
+   [
+    "It’s a good idea to ask for help. → You ___ for help. (SHOULD)",
+    "should ask"
+   ]
+  ],
+  [
+   [
+    "“Have you sent the email yet?”",
+    "Yes, I sent it this morning.",
+    "Yes, I’ll write it tomorrow.",
+    "Yes, she sends one every day."
+   ],
+   [
+    "Finishing the race was a real ___. (ACHIEVE)",
+    "achievement"
+   ],
+   [
+    "I «have seen» Leo yesterday.",
+    "saw"
+   ],
+   [
+    "I finished the work a moment ago. → I have ___ the work. (JUST)",
+    "just finished"
+   ]
+  ],
+  [
+   [
+    "“Did you always live in this town?”",
+    "No, I moved here when I was ten.",
+    "It takes ten minutes by bus.",
+    "Yes, I’m visiting next week."
+   ],
+   [
+    "The climb was more ___ than we expected. (CHALLENGE)",
+    "challenging"
+   ],
+   [
+    "She used to «lived» near the sea.",
+    "live"
+   ],
+   [
+    "I played the piano regularly as a child. → I ___ the piano as a child. (USED)",
+    "used to play"
+   ]
+  ],
+  [
+   [
+    "“What did you think of the ending?”",
+    "I thought it was a bit sudden.",
+    "It ends at half past six.",
+    "I borrowed it on Monday."
+   ],
+   [
+    "This story was ___ written for children. (ORIGINAL)",
+    "originally"
+   ],
+   [
+    "The tickets were «sell» online.",
+    "sold"
+   ],
+   [
+    "A local artist painted the sign. → The sign ___ a local artist. (BY)",
+    "was painted by"
+   ]
+  ],
+  [
+   [
+    "“Why did you give up tennis?”",
+    "I didn’t have enough time to practise.",
+    "I took it up last Tuesday.",
+    "I won in straight sets."
+   ],
+   [
+    "A ___ interviewed the volunteers. (RESEARCH)",
+    "researcher"
+   ],
+   [
+    "We ran «from» of milk this morning.",
+    "out"
+   ],
+   [
+    "Mia stopped eating meat last year. → Mia ___ meat last year. (GAVE)",
+    "gave up eating",
+    "gave up"
+   ]
+  ],
+  [
+   [
+    "“I wish I understood this exercise.”",
+    "Let’s work through the first example.",
+    "I’ve just closed the window.",
+    "It lasts about an hour."
+   ],
+   [
+    "There has been a big ___ in her writing. (IMPROVE)",
+    "improvement"
+   ],
+   [
+    "I wish I «can» swim.",
+    "could"
+   ],
+   [
+    "I don’t have enough time. → I wish I ___ more time. (HAD)",
+    "had"
+   ]
+  ],
+  [
+   [
+    "“Shall we try a different solution?”",
+    "It’s worth a try. This one hasn’t worked.",
+    "Yes, that was the question.",
+    "I found it behind the desk."
+   ],
+   [
+    "We finally ___ the problem together. (SOLUTION)",
+    "solved"
+   ],
+   [
+    "Despite «be» tired, he finished the task.",
+    "being"
+   ],
+   [
+    "Although it rained, we played. → We played ___ the rain. (SPITE)",
+    "in spite of"
+   ]
+  ]
+ ],
+ "B2": [
+  [
+   [
+    "“Is that a firm conclusion or a working theory?”",
+    "It’s provisional until we have more data.",
+    "The meeting lasts an hour.",
+    "I’ve already booked the room."
+   ],
+   [
+    "The audience found her case surprisingly ___. (COMPEL)",
+    "compelling"
+   ],
+   [
+    "Hardly had we sat down «than» the alarm rang.",
+    "when"
+   ],
+   [
+    "The bell rang immediately after I arrived. → Hardly ___ when the bell rang. (HAD)",
+    "had I arrived"
+   ]
+  ],
+  [
+   [
+    "“Will the draft be ready by Friday?”",
+    "Yes, barring any last-minute changes.",
+    "Yes, it was cancelled last Friday.",
+    "Yes, Friday comes after Thursday."
+   ],
+   [
+    "A small change in emphasis can make a ___ difference. (NOTICE)",
+    "noticeable"
+   ],
+   [
+    "By Friday she will have «wrote» the report.",
+    "written"
+   ],
+   [
+    "They expect to finish before noon. → By noon they expect to ___ the work. (HAVE)",
+    "have finished",
+    "have completed"
+   ]
+  ],
+  [
+   [
+    "“You seem to have reservations about the plan.”",
+    "I do. The timetable leaves little room for delays.",
+    "That’s right. I booked a table for two.",
+    "The train leaves from platform four."
+   ],
+   [
+    "The results were ___ as a breakthrough. (REGARD)",
+    "regarded"
+   ],
+   [
+    "I wish I «have» more time these days.",
+    "had"
+   ],
+   [
+    "I regret accepting the offer. → I wish I ___ the offer. (NOT)",
+    "had not accepted",
+    "hadn’t accepted"
+   ]
+  ],
+  [
+   [
+    "“How did you find the workshop?”",
+    "It gave me a fresh perspective on the issue.",
+    "I’ll search for a suitable one next month.",
+    "It needs a bigger storage cupboard."
+   ],
+   [
+    "Her account was particularly ___. (INSIGHT)",
+    "insightful"
+   ],
+   [
+    "Despite «arrive» late, he caught the end of the talk.",
+    "arriving",
+    "having arrived"
+   ],
+   [
+    "He was late, but he stayed calm. → Despite ___, he stayed calm. (BEING)",
+    "being late"
+   ]
+  ],
+  [
+   [
+    "“Could you clarify what you mean by a contrast?”",
+    "I mean a difference between the two results.",
+    "I’d rather use a brighter projector.",
+    "Both reports arrived yesterday."
+   ],
+   [
+    "The two accounts give ___ descriptions of the event. (CONTRAST)",
+    "contrasting"
+   ],
+   [
+    "The idea was regarded «like» unrealistic.",
+    "as"
+   ],
+   [
+    "People see the scheme as risky. → The scheme ___ risky. (REGARDED)",
+    "is regarded as"
+   ]
+  ],
+  [
+   [
+    "“Would you have acted differently with that information?”",
+    "Yes. I’d have delayed the launch.",
+    "Yes. I’m receiving the figures now.",
+    "No. The launch is on the calendar."
+   ],
+   [
+    "The charity needs a more ___ source of income. (SUSTAIN)",
+    "sustainable"
+   ],
+   [
+    "If I had known, I «will» have called.",
+    "would"
+   ],
+   [
+    "I missed the call because I left early. → If I ___ early, I would have taken the call. (NOT)",
+    "had not left",
+    "hadn’t left"
+   ]
+  ],
+  [
+   [
+    "“Does the evidence rule out other explanations?”",
+    "No. It supports ours, but alternatives remain possible.",
+    "Yes. We need to print three more copies.",
+    "No. The graph is on the next page."
+   ],
+   [
+    "It soon became ___ that more testing was needed. (EVIDENCE)",
+    "evident"
+   ],
+   [
+    "She denied «to take» the notes.",
+    "taking",
+    "having taken"
+   ],
+   [
+    "“I didn’t send the file,” she said. → She denied ___ the file. (HAVING)",
+    "having sent"
+   ]
+  ],
+  [
+   [
+    "“What assumption are we making here?”",
+    "We’re taking it for granted that demand will stay high.",
+    "We’re submitting it on Friday afternoon.",
+    "We’re meeting opposite the main entrance."
+   ],
+   [
+    "The estimate rests on a single ___. (ASSUME)",
+    "assumption"
+   ],
+   [
+    "The second talk was far «most» convincing than the first.",
+    "more"
+   ],
+   [
+    "The turnout exceeded our expectations. → Far more people attended ___ expected. (THAN)",
+    "than we",
+    "than we had",
+    "than"
+   ]
+  ]
+ ],
+ "C1": [
+  [
+   [
+    "“Can we attribute the improvement to the new policy?”",
+    "Only tentatively. Staffing changed at the same time.",
+    "Certainly. The policy has a shorter title.",
+    "Probably. The report is available online."
+   ],
+   [
+    "Every entry was ___ cross-checked against the original. (METICULOUS)",
+    "meticulously"
+   ],
+   [
+    "Had it not been «to» her intervention, we would have lost the grant.",
+    "for"
+   ],
+   [
+    "We succeeded only because she intervened. → But ___, we would have failed. (FOR)",
+    "for her intervention"
+   ]
+  ],
+  [
+   [
+    "“Is the argument internally consistent?”",
+    "Broadly, though its conclusion conflicts with an earlier premise.",
+    "Yes, the examples are all printed in colour.",
+    "Only if the report arrives before noon."
+   ],
+   [
+    "The editor questioned the ___ of the final paragraph. (COHERENT)",
+    "coherence"
+   ],
+   [
+    "Not only «he did» apologise, but he also offered a refund.",
+    "did he"
+   ],
+   [
+    "He explained the delay and offered compensation. → Not only ___ the delay, but he also offered compensation. (DID)",
+    "did he explain"
+   ]
+  ],
+  [
+   [
+    "“Does that explanation hold water?”",
+    "Only if we accept an assumption the author hasn’t tested.",
+    "It depends on whether the publisher prints another copy.",
+    "Yes, the explanation comes after the chart."
+   ],
+   [
+    "The panel questioned the ___ of the measurement. (VALID)",
+    "validity"
+   ],
+   [
+    "The evidence was deemed «to being» insufficient.",
+    "to be"
+   ],
+   [
+    "They judged the account unreliable. → The account ___ unreliable. (DEEMED)",
+    "was deemed",
+    "was deemed to be"
+   ]
+  ],
+  [
+   [
+    "“Why is the distinction so easy to miss?”",
+    "The wording differs by just one carefully chosen verb.",
+    "The author develops three separate arguments.",
+    "The revision arrived a day before the deadline."
+   ],
+   [
+    "Much of the joke’s ___ was lost in translation. (SUBTLE)",
+    "subtlety"
+   ],
+   [
+    "Even «despite» the sample was small, the results were consistent.",
+    "though"
+   ],
+   [
+    "The contrast is so slight that readers overlook it. → So ___ that readers overlook it. (SUBTLE)",
+    "subtle is the contrast"
+   ]
+  ],
+  [
+   [
+    "“Was that consequence intentional?”",
+    "No. It was an unforeseen effect of the change.",
+    "Yes. The date has been confirmed twice.",
+    "No. They discussed a different budget."
+   ],
+   [
+    "The change ___ disadvantaged smaller firms. (INADVERTENT)",
+    "inadvertently"
+   ],
+   [
+    "Rarely «we have» seen such a rapid reversal.",
+    "have we"
+   ],
+   [
+    "We became aware of the risk only later. → Only later ___ aware of the risk. (DID)",
+    "did we become"
+   ]
+  ],
+  [
+   [
+    "“Is the explanation plausible?”",
+    "It fits the evidence, although it still needs testing.",
+    "The explanation takes up half a page.",
+    "The speaker gave it after lunch."
+   ],
+   [
+    "The new detail lends ___ to her account. (PLAUSIBLE)",
+    "plausibility"
+   ],
+   [
+    "The delay may «resulted» in extra costs.",
+    "result"
+   ],
+   [
+    "It is possible that the policy widened the gap. → The policy ___ the gap. (MAY)",
+    "may have widened"
+   ]
+  ],
+  [
+   [
+    "“Are you advocating a permanent change?”",
+    "For now I’m proposing a limited trial.",
+    "Yes, the old timetable was printed locally.",
+    "Only two speakers attended the last meeting."
+   ],
+   [
+    "Her ___ of flexible working helped win support. (ADVOCATE)",
+    "advocacy"
+   ],
+   [
+    "The report recommends «to revise» the timetable.",
+    "revising"
+   ],
+   [
+    "She publicly supported the shorter week. → She spoke ___ the shorter week. (FAVOUR)",
+    "in favour of",
+    "in favor of"
+   ]
+  ],
+  [
+   [
+    "“Are you actually opposed to the proposal?”",
+    "No. I’m testing the argument by taking the other side.",
+    "Yes, it appeared at the end of the agenda.",
+    "No, the minutes were sent this morning."
+   ],
+   [
+    "The team worked under severe financial ___. (CONSTRAIN)",
+    "constraints"
+   ],
+   [
+    "We had little choice «than» to postpone the launch.",
+    "but"
+   ],
+   [
+    "Limited funds prevented us from expanding. → We were unable to expand ___ limited funds. (OWING)",
+    "owing to"
+   ]
+  ]
+ ],
+ "C2": [
+  [
+   [
+    "“Are you crediting the analyst with hindsight?”",
+    "Quite the reverse. She identified the risk before it materialised.",
+    "Yes. The analysis appeared under her own name.",
+    "Only to the extent that the appendix was shortened."
+   ],
+   [
+    "Her ___ lay in spotting a connection others had overlooked. (PERSPICACIOUS)",
+    "perspicacity"
+   ],
+   [
+    "Astute «despite» she was, she misread the final clue.",
+    "though",
+    "as"
+   ],
+   [
+    "For all her insight, she overlooked the clue. → Insightful ___, she overlooked the clue. (THOUGH)",
+    "though she was"
+   ]
+  ],
+  [
+   [
+    "“Can we take that assurance as a commitment?”",
+    "Its wording leaves enough room to retreat without a formal reversal.",
+    "Only if the recording is transcribed in full.",
+    "Certainly. It was delivered in a confident voice."
+   ],
+   [
+    "The statement’s calculated ___ left both factions claiming victory. (AMBIGUOUS)",
+    "ambiguity"
+   ],
+   [
+    "The spokesperson stopped short «from» endorsing the claim.",
+    "of"
+   ],
+   [
+    "The minister avoided giving an explicit guarantee. → The minister stopped ___ an explicit guarantee. (SHORT)",
+    "short of giving",
+    "short of offering",
+    "short of providing"
+   ]
+  ],
+  [
+   [
+    "“Is the reviewer objecting to the conclusion itself?”",
+    "Her sharper objection concerns how the author arrives at it.",
+    "The conclusion occupies barely half a page.",
+    "The review appeared alongside two others."
+   ],
+   [
+    "The editorial expressed its criticism with unusual ___. (TRENCHANT)",
+    "trenchancy"
+   ],
+   [
+    "What lends the critique its force «are» its refusal to caricature the opposition.",
+    "is"
+   ],
+   [
+    "The critique is memorable chiefly for its restraint. → What ___ memorable is its restraint. (MAKES)",
+    "makes the critique",
+    "chiefly makes the critique"
+   ]
+  ],
+  [
+   [
+    "“Does this clause extinguish the committee’s authority?”",
+    "It limits the circumstances in which that authority can be exercised.",
+    "It confirms who drafted the committee’s original terms.",
+    "It explains why the meeting was adjourned."
+   ],
+   [
+    "The delegation’s remit was tightly ___ by the agreement. (CIRCUMSCRIBE)",
+    "circumscribed"
+   ],
+   [
+    "The panel may intervene only «insofar of» the charter permits it.",
+    "insofar as",
+    "in so far as"
+   ],
+   [
+    "The rule applies only to publicly funded work. → Only insofar ___ publicly funded does the rule apply. (AS)",
+    "as the work is",
+    "as work is",
+    "as it is"
+   ]
+  ],
+  [
+   [
+    "“Do you mean the decline was inevitable from the outset?”",
+    "No. It became irreversible only once the reserve was exhausted.",
+    "No. The graph begins a decade earlier.",
+    "Yes. The account was written in the past tense."
+   ],
+   [
+    "What once seemed reversible progressed ___. (INEXORABLE)",
+    "inexorably"
+   ],
+   [
+    "The decline owed «as much as» neglect as to any inherent weakness.",
+    "as much to"
+   ],
+   [
+    "Once begun, the process could no longer be halted. → Once begun, there was ___ the process. (STOPPING)",
+    "no stopping"
+   ]
+  ],
+  [
+   [
+    "“Did the letter confirm their suspicions?”",
+    "On the contrary, it corrected the assumption on which they rested.",
+    "It confirmed that the envelope had been delivered.",
+    "It arrived a full week after their enquiry."
+   ],
+   [
+    "Her intervention exposed a widespread ___. (CONCEIVE)",
+    "misconception"
+   ],
+   [
+    "The figures should disabuse us «from» the notion that demand is stable.",
+    "of"
+   ],
+   [
+    "The letter showed them their belief was mistaken. → The letter disabused ___ belief. (OF)",
+    "them of their",
+    "them of that"
+   ]
+  ],
+  [
+   [
+    "“Was the intervention sagacious merely because it succeeded?”",
+    "Its wisdom lay in anticipating a risk that others had dismissed.",
+    "It succeeded in drawing the meeting to a close.",
+    "The large majority applauded the outcome."
+   ],
+   [
+    "The mediator showed remarkable ___ in postponing the vote. (SAGACIOUS)",
+    "sagacity"
+   ],
+   [
+    "So finely balanced «the issue was» that a single vote proved decisive.",
+    "was the issue"
+   ],
+   [
+    "His timely intervention alone averted a dispute. → Had ___ his timely intervention, a dispute would have arisen. (BEEN)",
+    "it not been for"
+   ]
+  ],
+  [
+   [
+    "“Did the witness contradict herself?”",
+    "She evaded the point without making a directly conflicting claim.",
+    "She requested a copy of the written testimony.",
+    "She spoke for longer than the judge expected."
+   ],
+   [
+    "The chair lost patience with the witness’s persistent ___. (PREVARICATE)",
+    "prevarication"
+   ],
+   [
+    "Pressed «with» an answer, he changed the subject again.",
+    "for"
+   ],
+   [
+    "The witness would neither confirm nor deny the allegation. → The witness stopped short ___ the allegation. (OF)",
+    "of either confirming or denying",
+    "of confirming or denying"
+   ]
+  ]
+ ]
+};
+const scenes = {
+ "A1": [
+  [
+   "Tom has two bags. His red bag is on the bus. His blue bag is at home.",
+   "Which bag is on the bus?",
+   "The red one",
+   "The blue one",
+   "Both bags",
+   "Where is the blue bag?",
+   "At home",
+   "On the bus",
+   "At school"
+  ],
+  [
+   "My name is Alia. I work in a school. My sister works in a shop.",
+   "Who works in a shop?",
+   "Alia’s sister",
+   "Alia",
+   "Both sisters",
+   "Where does Alia work?",
+   "In a school",
+   "In a shop",
+   "In a café"
+  ],
+  [
+   "Our class starts at nine. I get to school at eight.",
+   "When does the class start?",
+   "At nine",
+   "At eight",
+   "At ten",
+   "Who gets to school at eight?",
+   "The speaker",
+   "The whole class",
+   "The teacher and the speaker"
+  ],
+  [
+   "The café has tea and milk. Leo asks for tea. Bea asks for milk.",
+   "What does Bea want?",
+   "Milk",
+   "Tea",
+   "Water",
+   "Who orders tea?",
+   "Leo",
+   "Bea",
+   "Both friends"
+  ],
+  [
+   "This is my cat, Pip. Pip sleeps on my chair. My dog sleeps by the door.",
+   "Where does Pip sleep?",
+   "On a chair",
+   "By the door",
+   "Under a table",
+   "Which animal sleeps by the door?",
+   "The dog",
+   "The cat",
+   "Both animals"
+  ],
+  [
+   "On Monday I have English. On Friday I have music. I like both classes.",
+   "Which class is on Friday?",
+   "Music",
+   "English",
+   "Art",
+   "When is the English class?",
+   "On Monday",
+   "On Friday",
+   "On Sunday"
+  ],
+  [
+   "Ana lives with her dad and her brother. Her mum lives in Rome.",
+   "Who lives in Rome?",
+   "Ana’s mum",
+   "Ana’s brother",
+   "Ana’s dad",
+   "Who lives with Ana and her dad?",
+   "Her brother",
+   "Her mum",
+   "Her aunt"
+  ],
+  [
+   "The shop has green pens for one euro and black pens for two euros.",
+   "How much is a black pen?",
+   "Two euros",
+   "One euro",
+   "Three euros",
+   "Which pens cost one euro?",
+   "Green pens",
+   "Black pens",
+   "All the pens"
+  ]
+ ],
+ "A2": [
+  [
+   "The train leaves at ten. Please meet me at the station at a quarter to ten so we can buy our tickets.",
+   "When should the friends meet?",
+   "At 9:45",
+   "At 10:00",
+   "At 10:15",
+   "Why are they meeting early?",
+   "To buy tickets",
+   "To have lunch",
+   "To change trains"
+  ],
+  [
+   "I wanted the red coat, but it was too small. I bought the blue one in the same shop.",
+   "Which coat did the speaker buy?",
+   "The blue one",
+   "The red one",
+   "Neither coat",
+   "What was wrong with the red coat?",
+   "Its size",
+   "Its price",
+   "Its colour"
+  ],
+  [
+   "We usually take the bus on Fridays. Last Friday we walked because the weather was lovely.",
+   "How did they travel last Friday?",
+   "On foot",
+   "By bus",
+   "By car",
+   "Why did they walk?",
+   "The weather was nice",
+   "The bus was late",
+   "They missed their stop"
+  ],
+  [
+   "Marta is staying with her aunt for two nights. On Sunday morning she is going home by bus.",
+   "How long is Marta staying?",
+   "Two nights",
+   "One night",
+   "Until Monday night",
+   "How will she get home?",
+   "By bus",
+   "By train",
+   "In her aunt’s car"
+  ],
+  [
+   "Please return the keys to reception before eleven. You can leave your bags here until the afternoon.",
+   "What must guests return before eleven?",
+   "Their keys",
+   "Their bags",
+   "Their tickets",
+   "What can guests leave for longer?",
+   "Their bags",
+   "Their keys",
+   "Their room cards"
+  ],
+  [
+   "Our swimming lesson was on Tuesday last week. This week it is on Thursday because the pool is closed on Tuesday.",
+   "When is this week’s lesson?",
+   "Thursday",
+   "Tuesday",
+   "Friday",
+   "Why did the day change?",
+   "The pool is closed on Tuesday",
+   "The teacher is on holiday",
+   "There is a race on Thursday"
+  ],
+  [
+   "I put the bread in the kitchen. The milk is still in my bag. Can you put it in the fridge?",
+   "What is still in the bag?",
+   "The milk",
+   "The bread",
+   "The fridge key",
+   "What does the speaker want someone to do?",
+   "Put the milk away",
+   "Buy more bread",
+   "Bring another bag"
+  ],
+  [
+   "Go past the library, then turn left at the bank. The post office is next to the park.",
+   "Where do you turn left?",
+   "At the bank",
+   "At the library",
+   "At the park",
+   "What is beside the post office?",
+   "The park",
+   "The bank",
+   "The library"
+  ]
+ ],
+ "B1": [
+  [
+   "Nina planned to cycle home. When her tyre went flat, her neighbour offered her a lift. She collected the bike the next day.",
+   "How did Nina get home?",
+   "Her neighbour drove her",
+   "She repaired the bike and rode it",
+   "She walked with her neighbour",
+   "When did Nina get her bike back?",
+   "The following day",
+   "Before the lift",
+   "That evening"
+  ],
+  [
+   "Ben used to avoid giving presentations. After practising with a friend, he volunteered to speak first in class.",
+   "What changed for Ben?",
+   "He felt more confident",
+   "He stopped practising",
+   "He preferred working alone",
+   "What helped him prepare?",
+   "Rehearsing with a friend",
+   "Watching the class speak first",
+   "Writing an essay"
+  ],
+  [
+   "The museum is free on Sundays, but groups of ten or more must still book. Our class has twelve students.",
+   "What should the class do before visiting on Sunday?",
+   "Book a group visit",
+   "Buy twelve full-price tickets",
+   "Split the visit over two weeks",
+   "Which visitors must book?",
+   "Groups of at least ten",
+   "Every Sunday visitor",
+   "Only paying groups"
+  ],
+  [
+   "I stayed late to finish our poster. When I got home, Jo had already sent the finished design to the printer.",
+   "Which action happened first?",
+   "Jo sent the design",
+   "The speaker arrived home",
+   "The speaker saw the printed poster",
+   "Why did the speaker stay late?",
+   "To finish the poster",
+   "To meet the printer",
+   "To wait for Jo"
+  ],
+  [
+   "We can have a picnic if it stays dry. If it rains, bring the food to my flat and we’ll eat there.",
+   "What changes if it rains?",
+   "The place they eat",
+   "The people invited",
+   "The food they bring",
+   "What should guests bring in wet weather?",
+   "The food they planned to share",
+   "Chairs for the park",
+   "Money for a café"
+  ],
+  [
+   "Sam’s first two cakes were too dry. On his third try he baked the cake for less time, and everyone asked for more.",
+   "What does the reaction to the third cake suggest?",
+   "People enjoyed it",
+   "There was no cake left to taste",
+   "It was still too dry",
+   "What did Sam change?",
+   "The baking time",
+   "The size of the cake",
+   "The number of eggs"
+  ],
+  [
+   "I promised to water my friend’s plants while she was away. I forgot on Monday, so I went first thing on Tuesday.",
+   "Why did the speaker visit early on Tuesday?",
+   "To make up for missing Monday",
+   "To collect a plant as a gift",
+   "To welcome the friend home",
+   "What had the speaker promised to do?",
+   "Look after the plants",
+   "Buy new plants",
+   "Help pack a bag"
+  ],
+  [
+   "The film club voted for a comedy. Although I preferred the adventure film, I enjoyed the evening more than I expected.",
+   "How did the speaker feel afterwards?",
+   "Pleasantly surprised",
+   "Sorry the adventure film won",
+   "Bored by the comedy",
+   "Which film did the group choose?",
+   "The comedy",
+   "The adventure film",
+   "A film about voting"
+  ]
+ ],
+ "B2": [
+  [
+   "The trial attracted plenty of volunteers, though almost all were regular cyclists. The council postponed applying its findings to all commuters.",
+   "Why did the council hesitate?",
+   "One group dominated the sample",
+   "Too few cyclists volunteered",
+   "The trial cost too much",
+   "What decision did the council postpone?",
+   "Using the findings for all commuters",
+   "Inviting cyclists to volunteer",
+   "Starting the trial"
+  ],
+  [
+   "The director welcomed the proposal in principle but refused to commit funds until the team produced a timetable.",
+   "What is the director’s position?",
+   "Support depends on further planning",
+   "Funding has already been approved",
+   "The idea must be abandoned",
+   "What does the team need to provide?",
+   "A schedule",
+   "A new director",
+   "A larger budget"
+  ],
+  [
+   "Our original forecast assumed steady demand. Orders doubled in June, so even the extra shift did little to reduce delays.",
+   "Why did delays persist?",
+   "Demand exceeded expectations",
+   "The extra shift was cancelled",
+   "June orders fell sharply",
+   "What had the forecast assumed?",
+   "Demand would stay steady",
+   "Orders would double",
+   "Delays would disappear in June"
+  ],
+  [
+   "Although the venue offered us a discount, hiring equipment separately made it dearer overall than the fully equipped hall.",
+   "Which option cost less overall?",
+   "The fully equipped hall",
+   "The discounted venue",
+   "Both cost the same",
+   "What reduced the value of the discount?",
+   "Separate equipment hire",
+   "A higher booking fee",
+   "A shorter event"
+  ],
+  [
+   "Elena quoted the survey to support a four-day week. Her colleague pointed out that it measured staff satisfaction but did not track output.",
+   "What claim can the survey support directly?",
+   "How staff felt",
+   "How much staff produced",
+   "How profits changed",
+   "What information was missing?",
+   "A measure of output",
+   "Staff opinions",
+   "The proposed schedule"
+  ],
+  [
+   "Tickets bought online may be exchanged up to two days before the show. Tickets bought at the door are valid only for that performance.",
+   "Who can exchange a ticket three days before the show?",
+   "Someone who bought it online",
+   "Anyone who bought it at the door",
+   "Only someone buying a second seat",
+   "Which tickets are tied to one performance?",
+   "Tickets bought at the door",
+   "All tickets bought online",
+   "Only exchanged tickets"
+  ],
+  [
+   "The editor cut the opening paragraph because it repeated the title. She kept the example that followed, saying it made the argument concrete.",
+   "Why did the editor keep the example?",
+   "It illustrated the point",
+   "It made the title longer",
+   "It introduced a different topic",
+   "What was wrong with the opening?",
+   "It repeated information",
+   "It contradicted the example",
+   "It contained a factual error"
+  ],
+  [
+   "We had planned to announce the date today. With the venue still unconfirmed, we sent a brief update instead.",
+   "Why was the date left out?",
+   "The location was uncertain",
+   "The event had been cancelled",
+   "No update was sent",
+   "What did the organisers send?",
+   "A short progress message",
+   "A formal invitation",
+   "A venue contract"
+  ]
+ ],
+ "C1": [
+  [
+   "The pilot reduced waiting times at both clinics. Yet both had hired extra staff that month, making it hard to isolate the effect of the new system.",
+   "What limits the conclusion?",
+   "Staffing changed at the same time",
+   "Only one clinic saw a gain",
+   "Waiting times were never measured",
+   "What did both clinics observe?",
+   "Shorter waits",
+   "Lower staffing costs",
+   "Fewer patients attending"
+  ],
+  [
+   "The reviewer praised the novel’s spare prose, adding that its restraint occasionally left even pivotal scenes curiously remote.",
+   "What reservation does the reviewer express?",
+   "The style can limit emotional involvement",
+   "The plot has too many turning points",
+   "The language is too elaborate",
+   "Which stylistic quality earns praise?",
+   "Economy of expression",
+   "Detailed scene-setting",
+   "Frequent changes of voice"
+  ],
+  [
+   "The chair invited written objections before Friday. Silence would allow the proposal to move forward, although it would not be recorded as an endorsement.",
+   "What follows if nobody objects?",
+   "The proposal can proceed",
+   "Every member is listed as a supporter",
+   "The proposal is withdrawn",
+   "How should members object?",
+   "In writing before Friday",
+   "By abstaining silently",
+   "At a later public vote"
+  ],
+  [
+   "A fall in complaints coincided with the new help desk. However, the complaint form had also become harder to find.",
+   "Why might fewer complaints be misleading?",
+   "Reporting had become less convenient",
+   "The help desk counted each complaint twice",
+   "Customers had changed their preferences",
+   "What happened alongside the new help desk?",
+   "The form became less visible",
+   "Telephone access ended",
+   "Complaints were made public"
+  ],
+  [
+   "The architect agreed to retain the façade provided that the interior could be redesigned. The board described this as an acceptable compromise.",
+   "What was the architect’s condition?",
+   "Freedom to change the interior",
+   "Permission to replace the façade",
+   "A guarantee of lower costs",
+   "What did the board accept?",
+   "Preserving the exterior while changing the inside",
+   "Leaving the building untouched",
+   "Removing all historical features"
+  ],
+  [
+   "Our deadline is aspirational. Publishing an unverified figure simply to meet it would undermine the very confidence the report is meant to build.",
+   "What takes priority for the speaker?",
+   "Checking the figures",
+   "Meeting the date at any cost",
+   "Releasing a shorter report",
+   "How does the speaker view the deadline?",
+   "As a target with some flexibility",
+   "As a binding legal limit",
+   "As an obstacle to publication forever"
+  ],
+  [
+   "The minutes describe the decision as unanimous. Two members later clarified that they had abstained rather than expressed support.",
+   "What do the members challenge?",
+   "The description of full agreement",
+   "The right to take a vote",
+   "The existence of written minutes",
+   "How had the two members voted?",
+   "They withheld their votes",
+   "They voted against",
+   "They voted in favour"
+  ],
+  [
+   "The grant covers repairs but excludes routine maintenance. Whether replacing the worn roof qualifies depends on how the panel classifies the work.",
+   "Why is funding uncertain?",
+   "The work could fall into either category",
+   "The grant has expired",
+   "The roof is in good condition",
+   "Which expense is explicitly excluded?",
+   "Routine upkeep",
+   "All roof repairs",
+   "Emergency repairs"
+  ]
+ ],
+ "C2": [
+  [
+   "The critic calls the production faithful, then devotes a paragraph to the ways its perfect copies of the scenery leave the spirit of the play untouched and unexplored.",
+   "What is the force of “faithful” here?",
+   "Praise qualified by a distinction between surface and spirit",
+   "An unreserved endorsement of the director",
+   "A claim that the scenery is historically wrong",
+   "What aspect remains unexplored?",
+   "The spirit of the play",
+   "The shape of the scenery",
+   "The accuracy of the copies"
+  ],
+  [
+   "The minister promised that no application would go unread. Asked whether any would be funded, she repeated the promise verbatim.",
+   "What does the repetition allow the minister to avoid?",
+   "Committing to an award",
+   "Promising a review",
+   "Confirming that applications exist",
+   "What is actually guaranteed?",
+   "Each application will be read",
+   "At least one award will be made",
+   "Every applicant will get feedback"
+  ],
+  [
+   "The essay concedes that the archive is incomplete. Its bolder move is to treat the gaps as evidence of what earlier collectors considered unworthy of preservation.",
+   "How does the essay use absence?",
+   "As a clue to past priorities",
+   "As proof that events never happened",
+   "As grounds to discard the archive",
+   "Whose judgement do the gaps potentially reveal?",
+   "Earlier collectors’",
+   "Present readers’",
+   "The essay editor’s"
+  ],
+  [
+   "The rule permits exceptions where delay would defeat its purpose. Invoking that clause merely because compliance is inconvenient stretches the wording beyond recognition.",
+   "Which exception would the speaker accept?",
+   "One necessary to preserve the rule’s purpose",
+   "One that saves an applicant some trouble",
+   "One that makes compliance optional",
+   "What interpretation does the speaker reject?",
+   "Treating inconvenience as sufficient grounds",
+   "Allowing any exceptions at all",
+   "Considering the effect of delay"
+  ],
+  [
+   "The biography is scrupulous about dates. Its account of motives, though delivered with equal assurance, rests largely on letters written decades after the events.",
+   "Where does the critic locate the weakness?",
+   "Confidence about motives exceeds the evidence",
+   "The chronology relies on undated letters",
+   "The letters contradict every date",
+   "When were the letters written?",
+   "Long after the events",
+   "Immediately beforehand",
+   "During the events described"
+  ],
+  [
+   "No one disputed that the measure worked in the capital. The dispute concerned whether the capital’s exceptional resources were incidental to its success or a condition of it.",
+   "What is the disagreement about?",
+   "Whether success depends on a local advantage",
+   "Whether the capital achieved anything",
+   "Whether resources were distributed fairly",
+   "What do both sides accept?",
+   "The measure worked in the capital",
+   "The measure will work everywhere",
+   "The capital’s resources were irrelevant"
+  ],
+  [
+   "The author describes the reform as inevitable only after listing the narrow votes and chance alliances that secured it. The placement gives the adjective a distinctly ironic edge.",
+   "What does the irony expose?",
+   "The ease of mistaking a contingent outcome for a necessity",
+   "The author’s doubt that any vote took place",
+   "The lack of alliances among supporters",
+   "Which details create the ironic effect?",
+   "Close votes and accidental alliances",
+   "Repeated unanimous decisions",
+   "Failed attempts to form a coalition"
+  ],
+  [
+   "The witness’s reply was accurate within the terms of the question. It was those terms, excluding the previous evening entirely, that allowed the reply to mislead.",
+   "What made the reply misleading?",
+   "The question’s restricted time frame",
+   "A false statement about the evening",
+   "The witness’s refusal to answer",
+   "Which period did the question leave out?",
+   "The previous evening",
+   "The following morning",
+   "The entire week"
+  ]
+ ]
+};
+const $ = id => document.getElementById(id);
+const levels = Object.keys(levelInfo);
+const colors = ['#dff2d9','#d9eff6','#fff0bd','#e7ddff','#f9dce6','#dce6ff'];
+const storageKey = 'esl-quest-stage-bests-v1';
+const stageKey = (level, step) => level + '-' + step;
+const best = {};
+function readBests() {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  for (const level of levels) for (let step=0; step<8; step++) {
+    const key = stageKey(level, step), score = saved?.[key];
+    if (Number.isInteger(score) && score >= 0 && score <= 100) best[key] = Math.max(best[key]??0,score);
+  }
+}
+try { readBests() } catch {}
+let run, q, tries, locked, history, matched, sequence, rejected, answeredText;
+let saveWarning = false;
+function shuffle(list) {
+  const copy = [...list];
+  for (let i=copy.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
+function el(tag, cls, content) {
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(content !== undefined) node.textContent=content;
+  return node;
+}
+function button(label, cls, act) {
+  const b=el('button',cls,label); b.type='button'; b.onclick=act; return b;
+}
+function nextStep(level) {
+  const index = stepNames.findIndex((_,i)=>!(stageKey(level,i) in best));
+  return index < 0 ? 7 : index;
+}
+function renderPath() {
+  $('completed').textContent=Object.keys(best).length+' of 48 stages completed';
+  $('total').textContent=Object.values(best).reduce((a,b)=>a+b,0).toLocaleString();
+  $('path').replaceChildren(); $('levels').replaceChildren();
+  levels.forEach((level,n)=>{
+    const step=nextStep(level), info=levelInfo[level], card=el('article','level'), head=el('div','levelhead');
+    let badge=el('b','badge',level); badge.style.setProperty('--tint',colors[n]);
+    const text=el('div'); text.append(el('h3','',info[0]),el('p','',info[1]));
+    head.append(badge,text,button(stageKey(level,7) in best?'Replay':step?'Continue':'Start','secondary',()=>start(level,step)));
+    const steps=el('div','steps');
+    stepNames.forEach((name,i)=>{
+      const key=stageKey(level,i), done=key in best;
+      const b=button('', 'step '+(done?'done':i===step?'current':''),()=>start(level,i));
+      b.disabled=!done && i>step;
+      b.append(el('span','',done?best[key]+'/100':String(i+1)),document.createTextNode(name));
+      b.setAttribute('aria-label',level+' stage '+(i+1)+', '+name+(done?', best '+best[key]+' points':''));
+      steps.append(b);
+    });
+    card.append(head,steps); $('path').append(card);
+    const pick=button(level,'',()=>{$('picker').close();start(level,step)});
+    pick.append(el('small','',info[0])); $('levels').append(pick);
+  });
+}
+function norm(value) {
+  return value.toLowerCase().trim().replace(/[‘’]/g,"'").replace(/\bhadn't\b/g,'had not')
+    .replace(/[.!?]+$/g,'').trim().replace(/\s+/g,' ');
+}
+function chunks(phrase) {
+  const words=phrase.split(' '), count=Math.min(5,words.length), result=[];
+  for(let i=0;i<count;i++) result.push(words.slice(Math.floor(i*words.length/count),Math.floor((i+1)*words.length/count)).join(' '));
+  return result;
+}
+function choice(type,max,title,options,extra={}) {
+  return {kind:'choice',type,max,title,options:shuffle(options),answers:[options[0]],...extra};
+}
+function typed(type,max,title,row,extra={}) {
+  return {kind:'typed',type,max,title,context:row[0],answers:row.slice(1),...extra};
+}
+function questions(level,i) {
+  const words=vocab[level], [word,meaning]=words[i], gap=gaps[level][i];
+  const [dialogue,form,edit,transform]=language[level][i];
+  const scene=scenes[level][i], audio=scenes[level][(i+3)%8], sentence=phrases[level][i];
+  const pairs=[2,4,6].map(offset=>words[(i+offset)%8]);
+  const parts=chunks(sentence);
+  return [
+    choice('Word meaning',6,'What does “'+word+'” mean?',[meaning,...shuffle(words.filter(row=>row[0]!==word).map(row=>row[1])).slice(0,2)]),
+    choice('Everyday English',8,'Choose the best reply.',dialogue.slice(1),{context:dialogue[0]}),
+    choice('Grammar gap',8,'Which word completes the sentence?',[gap[2],...gap[1].filter(o=>o!==gap[2])],{context:gap[0]}),
+    {kind:'match',type:'Match the pairs',max:12,title:'Match each word to its meaning.',pairs,options:shuffle(pairs.map(p=>p[1]))},
+    typed('Word formation',10,'Write the correct form.',form),
+    choice('Reading',10,scene[1],scene.slice(2,5),{context:scene[0]}),
+    {kind:'order',type:'Sentence builder',max:12,title:'Put the sentence in order.',answers:[sentence],parts,bank:shuffle(parts.map((_,j)=>j)),context:'Begin with “'+parts[0]+'”. Tap a chosen tile to move it back.'},
+    typed('Error correction',10,'Replace the marked words.',edit,{instruction:'Enter just the correction.'}),
+    choice('Listening',10,audio[5],audio.slice(6,9),{audio:audio[0]}),
+    typed('Key word transformation',14,'Complete the second sentence.',transform,{instruction:'Keep the original meaning. Use the word in brackets as a guide.'})
+  ];
+}
+function stopAudio(){if('speechSynthesis' in window) speechSynthesis.cancel()}
+function start(level,step) {
+  stopAudio(); run={level,step,items:questions(level,step),index:0}; history=[];
+  if(!$('lesson').open) $('lesson').showModal();
+  showQuestion();
+}
+function points(){return history.reduce((sum,h)=>sum+h.points,0)}
+function feedback(message,cls='') {
+  $('feedback').textContent=message; $('feedback').className='feedback '+cls;
+}
+function updateCounter() {
+  $('counter').textContent='Question '+(run.index+1)+' of '+run.items.length+' · '+points()+' / 100 pts';
+}
+function showQuestion() {
+  stopAudio(); q=run.items[run.index]; tries=0; locked=false; sequence=[]; rejected=new Set(); matched=new Map(); answeredText='';
+  $('lessonLabel').textContent=run.level+' · '+stepNames[run.step]; $('play').hidden=false;
+  $('bar').style.width=(run.index/run.items.length*100)+'%'; $('type').textContent=q.type; $('value').textContent=q.max+' points';
+  $('title').textContent=q.title; $('next').hidden=true; $('next').onclick=advance; feedback(''); updateCounter();
+  const area=$('area'); area.replaceChildren();
+  if(q.context) {
+    const ctx=el('div','context');
+    if(q.type==='Error correction') {
+      const [before,mark,after]=q.context.split(/[«»]/);
+      ctx.append(before,el('strong','',mark),after);
+    } else ctx.textContent=q.context;
+    area.append(ctx);
+  }
+  if(q.instruction) area.append(el('p','note',q.instruction));
+  if(q.audio) addAudio(area);
+  if(q.kind==='choice') showChoices(area);
+  if(q.kind==='match') showPairs(area);
+  if(q.kind==='order') showTiles(area);
+  if(q.kind==='typed') showInput(area);
+  $('lesson').scrollTop=0; $('title').focus({preventScroll:true});
+}
+function addAudio(area) {
+  const box=el('div','sound'), transcript=el('div','context',q.audio); transcript.hidden=true;
+  const supports='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  if(supports) box.append(button('▶ Play passage','secondary',()=>{
+    stopAudio();
+    const u=new SpeechSynthesisUtterance(q.audio); u.lang='en-GB'; u.rate=.93;
+    u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)) transcript.hidden=false};
+    speechSynthesis.speak(u);
+  }));
+  box.append(button(supports?'Read transcript':'Read passage','secondary',()=>{transcript.hidden=!transcript.hidden}),transcript);
+  if(!supports)transcript.hidden=false;
+  area.append(box);
+}
+function showChoices(area) {
+  const group=el('div','options'); area.append(group);
+  q.options.forEach((answer,i)=>{
+    const b=button('','option',()=>{
+      if(locked||rejected.has(answer))return;
+      answeredText=answer;
+      if(answer!==q.answers[0]){rejected.add(answer); b.disabled=true; b.classList.add('miss')}
+      grade(answer===q.answers[0]);
+    });
+    b.append(el('span','letter',String.fromCharCode(65+i)),document.createTextNode(answer)); b.dataset.option=answer; group.append(b);
+  });
+}
+function showInput(area) {
+  const form=el('form'), input=el('input','entry'), label=el('label','note','Your answer');
+  input.id='entry'; label.htmlFor='entry'; input.autocomplete='off'; input.spellcheck=false; input.autocapitalize='off';
+  const check=button('Check answer','secondary'); check.type='submit'; check.disabled=true;
+  input.oninput=()=>{check.disabled=!input.value.trim()||locked};
+  form.append(label,input,check); area.append(form);
+  form.onsubmit=e=>{
+    e.preventDefault(); if(locked||!input.value.trim())return;
+    answeredText=input.value.trim(); grade(q.answers.some(a=>norm(a)===norm(answeredText)));
+    if(!locked){input.focus();input.select()}
+  };
+}
+function showTiles(area) {
+  const tray=el('div','tray'), bank=el('div','bank'), check=button('Check sentence','secondary',()=>{
+    if(locked||sequence.length!==q.parts.length)return;
+    answeredText=sequence.map(i=>q.parts[i]).join(' '); grade(norm(answeredText)===norm(q.answers[0]));
+  });
+  const controls=el('div','controls'); controls.append(check);
+  const draw=()=>{
+    tray.replaceChildren(); bank.replaceChildren();
+    sequence.forEach((idx,i)=>tray.append(button(q.parts[idx],'chip',()=>{sequence.splice(i,1);draw()})));
+    q.bank.forEach(idx=>{
+      const b=button(q.parts[idx],'chip',()=>{sequence.push(idx);draw()});
+      b.disabled=sequence.includes(idx); bank.append(b);
+    });
+    check.disabled=sequence.length!==q.parts.length;
+  };
+  area.append(tray,bank,controls);draw();
+}
+function showPairs(area) {
+  const selects=q.pairs.map(([word],i)=>{
+    const row=el('div','matchrow'),label=el('label','',word),select=el('select');
+    select.id='pair'+i;label.htmlFor=select.id;select.add(new Option('Choose a meaning',''));
+    q.options.forEach(a=>select.add(new Option(a,a)));row.append(label,select);area.append(row);return select;
+  });
+  const check=button('Check pairs','secondary',()=>{
+    if(locked||selects.some(s=>!s.value))return;
+    tries++;
+    selects.forEach((s,i)=>{
+      if(matched.has(i))return;
+      if(s.value===q.pairs[i][1]){matched.set(i,tries===1?4:2);s.disabled=true;s.style.background='var(--mint)'}
+      else {if(tries===1){s.value='';s.style.borderColor='var(--red)'}}
+    });
+    if(matched.size===3||tries===2){
+      finish([...matched.values()].reduce((a,b)=>a+b,0),q.pairs.map(p=>p.join(' → ')).join(' · '));
+    }else{
+      const n=3-matched.size;feedback(matched.size+' of 3 pairs correct. Try the remaining '+(n===1?'pair':'pairs')+' for 2 points each.');sync();
+    }
+  });
+  const sync=()=>{check.disabled=selects.some(s=>!s.value)||locked};
+  selects.forEach(s=>s.onchange=sync);sync();area.append(check);
+}
+function grade(ok) {
+  if(locked)return;
+  tries++;
+  if(!ok && tries===1){
+    feedback('Try again. A correct second answer earns '+q.max/2+' points.');return;
+  }
+  finish(ok?q.max/tries:0,q.answers[0]);
+}
+function finish(earned,solution) {
+  if(locked)return;locked=true;
+  const itemName=q.kind==='match'?q.pairs.map(p=>p[0]).join(', '):q.kind==='order'?q.title:q.type==='Reading'?q.title:q.context||q.title;
+  history.push({name:q.type,prompt:itemName,points:earned,max:q.max,solution,tries});
+  if(history.length===run.items.length)recordStage();
+  $('area').querySelectorAll('button,input,select').forEach(node=>{if(!node.closest('.sound'))node.disabled=true});
+  $('area').querySelectorAll('[data-option]').forEach(b=>{if(b.dataset.option===solution)b.classList.add('correct')});
+  const solved=earned===q.max;
+  const message=(solved?'Correct. ':earned?'Partial credit. ':'')+'+'+earned+' / '+q.max+' points. ';
+  feedback(message+(q.kind==='match'?solution:earned?'':('Answer: '+solution)),earned?'good':'bad');
+  updateCounter(); $('bar').style.width=((run.index+1)/run.items.length*100)+'%';
+  $('next').textContent=run.index===run.items.length-1?'See results →':'Continue →';$('next').hidden=false;$('next').focus();
+}
+function advance(){
+  if(!locked||run.index>=run.items.length)return;
+  run.index++;
+  if(run.index<run.items.length)showQuestion();else results();
+}
+function recordStage() {
+  const key=stageKey(run.level,run.step);
+  try{readBests()}catch{}
+  const old=best[key]??0;
+  best[key]=Math.max(old,points());
+  run.gained=best[key]-old;
+  try{localStorage.setItem(storageKey,JSON.stringify(best));saveWarning=false}catch{saveWarning=true}
+  renderPath();
+}
+function results() {
+  stopAudio(); const score=points(),key=stageKey(run.level,run.step);
+  $('play').hidden=true;$('title').textContent='Stage complete';feedback('');$('next').hidden=true;
+  const area=$('area');area.replaceChildren(el('div','resultscore',score+' / 100'));
+  const gained=run.gained, tally=el('div','metrics');
+  [['First-try full marks',history.filter(h=>h.points===h.max).length+' / 10'],['Stage best',best[key]+' / 100'],['Quest points added','+'+gained]].forEach(([name,val])=>{const box=el('div');box.append(el('small','meta',name),el('b','',val));tally.append(box)});
+  area.append(tally);
+  const review=history.filter(h=>h.points<h.max);
+  if(review.length){
+    const detail=el('details','rules'),list=el('ol','resultlist');
+    detail.append(el('summary','','Review '+review.length+(review.length===1?' question':' questions')));
+    review.forEach(h=>{const li=el('li');li.append(el('b','',h.name+' · '+h.points+'/'+h.max),el('span','',h.prompt),el('span','','Answer: '+h.solution));list.append(li)});
+    detail.append(list);area.append(detail);
+  }
+  if(saveWarning)area.append(el('p','note','This browser could not save your score. It will remain available until you close this page.'));
+  const actions=el('div','controls'),level=run.level,step=run.step;
+  if(step<7)actions.append(button('Next stage →','primary',()=>start(level,step+1)));
+  else if(level!=='C2'){const next=levels[levels.indexOf(level)+1];actions.append(button('Continue to '+next+' →','primary',()=>start(next,nextStep(next))))}
+  actions.append(button('Replay stage','secondary',()=>start(level,step)),button('Level path','secondary',()=>$('lesson').close()));
+  area.append(actions);$('counter').textContent='Stage '+(step+1)+' of 8 · '+level;$('lesson').scrollTop=0;$('title').focus({preventScroll:true});
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey){try{readBests();renderPath()}catch{}}});
+$('choose').onclick=()=>$('picker').showModal();
+document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('lesson').addEventListener('close',stopAudio);
+renderPath();
+
+</script></body></html>
