@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel and Transport | B1 English Crossword</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f2e9;
+  --white: #fffefa;
+  --ink: #172f2a;
+  --muted: #4a6058;
+  --line: #d7dfd7;
+  --green: #245c49;
+  --mint: #e4f1e7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+main { max-width: 1152px; margin: auto; padding: 38px 28px 42px; }
+header {
+  position: relative;
+  margin-bottom: 27px;
+  padding-inline-end: clamp(80px, 16vw, 137px);
+}
+.esl-logo {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(70px, 14vw, 100px);
+  height: auto;
+  clip-path: inset(0 round 10%);
+}
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--green);
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+h1 { margin: 0; font: 700 clamp(2.8rem, 7vw, 4.7rem)/1.04 Georgia, serif; letter-spacing: -.05em; }
+header p:last-child { margin: 9px 0 0; color: var(--muted); }
+.game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 20px; align-items: start; }
+.board, .clues {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(13px, 2vw, 23px);
+  box-shadow: 0 3px 0 #1f412608;
+}
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+h2 { margin: 0; font: 700 1.62rem/1.12 Georgia, serif; }
+#progress { margin: 0; font-size: .83rem; color: var(--muted); font-weight: 650; }
+#grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #193b32;
+}
+.square { position: relative; aspect-ratio: 1; min-width: 0; }
+.square input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 2px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  font: 750 clamp(.95rem, 2.8vw, 1.4rem)/1 system-ui, sans-serif;
+  padding: 3px 0 0;
+}
+.square input.selected { background: #d4efdc; }
+.square input.wrong { background: #ffddd6; color: #842b1d; }
+.square input:focus { position: relative; outline: 2px solid #166743; outline-offset: -2px; background: #ffe4a0; }
+.square input.wrong:focus { background: #ffddd6; }
+.number {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  color: #274c40;
+  font-size: clamp(.49rem, 1.3vw, .65rem);
+  font-weight: 800;
+  pointer-events: none;
+}
+#active-clue {
+  background: var(--mint);
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: .86rem;
+  margin: 12px 0;
+  padding: 10px 12px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 7px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.actions button {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 7px 10px;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.actions #check { background: var(--green); color: white; border-color: var(--green); }
+.actions button:hover { filter: brightness(.94); }
+button:focus-visible { outline: 2px solid #166743; outline-offset: 2px; }
+#status { min-height: 1.4em; margin: 9px 0 0; color: var(--muted); font-size: .84rem; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.clues section { min-width: 0; }
+.clues h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.clues ul { list-style: none; padding: 0; margin: 7px 0 0; }
+.clues li + li { margin-top: 3px; }
+.clue {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1.2em minmax(0, 1fr);
+  gap: .45em;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 5px;
+  line-height: 1.33;
+  font-size: .89rem;
+}
+.clue:hover, .clue[aria-pressed="true"] { background: var(--mint); }
+.clue-number { font-weight: 800; color: var(--green); }
+.length { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 800px) {
+  main { max-width: 580px; padding: 23px 15px; }
+  .game { grid-template-columns: 1fr; gap: 13px; }
+  header { margin-bottom: 17px; }
+}
+@media (max-width: 380px) {
+  .clues { gap: 9px; }
+  #grid { gap: 1px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="esl-logo" src="data:image/webp;base64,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" width="174" height="173" alt="ESL Connect">
+    <p class="eyebrow">B1 English · 12 words</p>
+    <h1>Travel and Transport</h1>
+    <p>Choose a clue and type one letter in each square.</p>
+  </header>
+  <div class="game">
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Crossword</h2>
+        <p id="progress">0 of 12 words filled</p>
+      </div>
+      <div id="grid" role="group" aria-label="Crossword grid"></div>
+      <p id="active-clue" aria-live="polite" aria-atomic="true"></p>
+      <div class="actions">
+        <button id="check" type="button">Check answers</button>
+        <button id="reveal" type="button">Reveal a letter</button>
+        <button id="reset" type="button">Start over</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="clues" aria-label="Crossword clues">
+      <section aria-labelledby="across-title"><h2 id="across-title">Across</h2><ul id="Across"></ul></section>
+      <section aria-labelledby="down-title"><h2 id="down-title">Down</h2><ul id="Down"></ul></section>
+    </div>
+  </div>
+  <noscript><p>Turn on JavaScript in your browser to play the crossword.</p></noscript>
+</main>
+<script>
+const entries = [
+  ["DESTINATION",0,1,0,"The place someone is travelling to."],
+  ["ABROAD",0,7,1,"In or to a country other than your own."],
+  ["DEPARTURE",2,0,0,"The act of leaving a place at the start of a trip."],
+  ["DELAY",2,0,1,"A period of waiting because something is happening later than planned."],
+  ["TIMETABLE",2,12,1,"A list showing the times when buses or trains leave or arrive."],
+  ["JOURNEY",3,10,1,"The act of travelling from one place to another."],
+  ["PLATFORM",4,5,0,"The raised area at a railway station where people wait for a train."],
+  ["PASSENGER",4,5,1,"A person travelling in a vehicle who is neither the driver nor a crew member."],
+  ["ROUTE",6,8,1,"The way you go to get from one place to another."],
+  ["FARE",8,2,0,"The price you pay to travel by bus, train or taxi."],
+  ["LUGGAGE",10,2,0,"The bags and cases you take with you when you travel."],
+  ["RESERVATION",12,1,0,"An arrangement to keep a seat or a hotel room for you."]
+];
+const size = 13;
+const cells = new Map();
+const words = [];
+const starts = new Map();
+const grid = document.getElementById("grid");
+const activeClue = document.getElementById("active-clue");
+const progress = document.getElementById("progress");
+const status = document.getElementById("status");
+let selectedWord;
+let selectedCell;
+
+function key(row, column) {
+  return row * size + column;
+}
+
+for (const [answer, row, column, down, definition] of entries) {
+  const start = key(row, column);
+  if (!starts.has(start)) starts.set(start, starts.size + 1);
+  const word = { number: starts.get(start), direction: down ? "Down" : "Across", definition, cells: [] };
+  words.push(word);
+  for (let index = 0; index < answer.length; index++) {
+    const y = row + index * down;
+    const x = column + index * (1 - down);
+    const id = key(y, x);
+    if (!cells.has(id)) cells.set(id, { y, x, letter: answer[index], words: [] });
+    const cell = cells.get(id);
+    cell.words.push(word);
+    word.cells.push(cell);
+  }
+}
+
+function select(word, cell, focus = false) {
+  const previous = selectedWord;
+  if (previous !== word) {
+    previous?.button.setAttribute("aria-pressed", "false");
+    previous?.cells.forEach(item => item.input.classList.remove("selected"));
+    word.button.setAttribute("aria-pressed", "true");
+    word.cells.forEach(item => item.input.classList.add("selected"));
+    activeClue.textContent = word.number + " " + word.direction + " — " + word.definition + " (" + word.cells.length + ")";
+  }
+  selectedWord = word;
+  selectedCell = cell;
+  if (focus) {
+    cell.input.focus({ preventScroll: true });
+    if (cell.input.getBoundingClientRect().top < 0 || cell.input.getBoundingClientRect().bottom > window.innerHeight) {
+      cell.input.scrollIntoView({ block: "nearest" });
+    }
+  }
+}
+
+function updateProgress() {
+  const filled = words.filter(word => word.cells.every(cell => cell.input.value)).length;
+  progress.textContent = filled + " of " + words.length + " words filled";
+}
+
+function move(step) {
+  const next = selectedWord.cells[selectedWord.cells.indexOf(selectedCell) + step];
+  if (next) select(selectedWord, next, true);
+}
+
+function edit(cell, value) {
+  cell.input.value = value;
+  cell.input.classList.remove("wrong");
+  cell.input.removeAttribute("aria-invalid");
+  status.textContent = "";
+  updateProgress();
+}
+
+function enterLetters(cell, text) {
+  const letters = text.replace(/[^a-z]/gi, "").toUpperCase();
+  if (!letters) return;
+  const start = selectedWord.cells.indexOf(cell);
+  const targets = selectedWord.cells.slice(start, start + letters.length);
+  targets.forEach((target, index) => edit(target, letters[index]));
+  const next = selectedWord.cells[start + targets.length] ?? targets.at(-1);
+  select(selectedWord, next, true);
+}
+
+function onKey(event, cell) {
+  const offsets = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+  if (Object.hasOwn(offsets, event.key)) {
+    event.preventDefault();
+    const [dy, dx] = offsets[event.key];
+    const direction = dy ? "Down" : "Across";
+    const word = cell.words.find(item => item.direction === direction);
+    const next = word?.cells.find(item => item.y === cell.y + dy && item.x === cell.x + dx);
+    if (word) select(word, next ?? cell, true);
+  } else if (event.key === "Backspace" || event.key === "Delete") {
+    event.preventDefault();
+    if (event.key === "Backspace" && !cell.input.value) move(-1);
+    edit(selectedCell, "");
+  } else if (event.key === "Enter" && cell.words.length === 2) {
+    event.preventDefault();
+    select(cell.words.find(word => word !== selectedWord), cell, true);
+  }
+}
+
+for (let id = 0; id < size * size; id++) {
+  const square = document.createElement("div");
+  square.className = "square";
+  grid.append(square);
+  const cell = cells.get(id);
+  if (!cell) continue;
+
+  const input = document.createElement("input");
+  cell.input = input;
+  input.type = "text";
+  input.inputMode = "text";
+  input.autocomplete = "off";
+  input.autocapitalize = "characters";
+  input.spellcheck = false;
+  const positions = cell.words.map(word => word.number + " " + word.direction + ", letter " + (word.cells.indexOf(cell) + 1));
+  input.setAttribute("aria-label", positions.join("; "));
+  square.append(input);
+
+  if (starts.has(id)) {
+    const number = document.createElement("span");
+    number.className = "number";
+    number.setAttribute("aria-hidden", "true");
+    number.textContent = starts.get(id);
+    square.append(number);
+  }
+
+  input.addEventListener("focus", () => {
+    const word = cell.words.includes(selectedWord) ? selectedWord : cell.words[0];
+    select(word, cell);
+    input.select();
+  });
+  let wasFocused = false;
+  input.addEventListener("pointerdown", () => { wasFocused = document.activeElement === input; });
+  input.addEventListener("click", () => {
+    if (wasFocused && cell.words.length === 2) select(cell.words.find(word => word !== selectedWord), cell);
+    wasFocused = false;
+    input.select();
+  });
+  input.addEventListener("keydown", event => onKey(event, cell));
+  input.addEventListener("input", event => {
+    if (event.isComposing) return;
+    if (event.inputType?.startsWith("delete")) {
+      edit(cell, "");
+      return;
+    }
+    const value = event.data ?? input.value;
+    if (/[a-z]/i.test(value)) enterLetters(cell, value);
+    else edit(cell, input.value.replace(/[^a-z]/gi, "").slice(0, 1).toUpperCase());
+  });
+  input.addEventListener("paste", event => {
+    event.preventDefault();
+    enterLetters(cell, event.clipboardData.getData("text"));
+  });
+}
+
+for (const word of words) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "clue";
+  button.setAttribute("aria-pressed", "false");
+  const number = document.createElement("span");
+  number.className = "clue-number";
+  number.textContent = word.number;
+  const body = document.createElement("span");
+  body.textContent = word.definition + " ";
+  const length = document.createElement("span");
+  length.className = "length";
+  length.textContent = "(" + word.cells.length + ")";
+  length.setAttribute("aria-label", word.cells.length + " letters");
+  body.append(length);
+  button.append(number, body);
+  word.button = button;
+  button.addEventListener("click", () => select(word, word.cells.find(cell => !cell.input.value) ?? word.cells[0], true));
+  item.append(button);
+  document.getElementById(word.direction).append(item);
+}
+
+document.getElementById("check").addEventListener("click", () => {
+  let wrong = 0;
+  let empty = 0;
+  for (const cell of cells.values()) {
+    const value = cell.input.value;
+    const invalid = Boolean(value && value !== cell.letter);
+    cell.input.classList.toggle("wrong", invalid);
+    if (invalid) {
+      wrong++;
+      cell.input.setAttribute("aria-invalid", "true");
+    } else {
+      cell.input.removeAttribute("aria-invalid");
+    }
+    if (!value) empty++;
+  }
+  if (wrong) status.textContent = wrong === 1 ? "One letter to fix. Look for the pink square." : wrong + " letters to fix. Look for the pink squares.";
+  else if (empty === cells.size) status.textContent = "Choose a clue to get started.";
+  else if (empty) status.textContent = "Your letters are correct so far. Keep going!";
+  else status.textContent = "Well done! All 12 answers are correct.";
+});
+
+document.getElementById("reveal").addEventListener("click", () => {
+  const target = selectedCell.input.value !== selectedCell.letter
+    ? selectedCell
+    : selectedWord.cells.find(cell => cell.input.value !== cell.letter);
+  if (!target) {
+    status.textContent = "This word is already correct. Try another clue.";
+    return;
+  }
+  edit(target, target.letter);
+  select(selectedWord, target, true);
+  target.input.select();
+  status.textContent = "One letter revealed.";
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if ([...cells.values()].some(cell => cell.input.value) && !window.confirm("Clear all your answers and start over?")) return;
+  for (const cell of cells.values()) {
+    cell.input.value = "";
+    cell.input.classList.remove("wrong");
+    cell.input.removeAttribute("aria-invalid");
+  }
+  updateProgress();
+  select(firstWord, firstWord.cells[0], true);
+  status.textContent = "The crossword is ready to play again.";
+});
+
+const firstWord = words.find(word => word.direction === "Across");
+select(firstWord, firstWord.cells[0]);
+</script>
+</body>
+</html>
