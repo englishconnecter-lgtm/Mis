@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f5a">
+<title>ESL Connect · Phrasal Verb Quest</title>
+<style>
+:root{--navy:#102f5a;--blue:#2877dc;--sky:#eaf4ff;--yellow:#f8d449;--white:#fff;--ink:#173453;--muted:#647a95;--line:#d9e7f4;--green:#157a57;--red:#b8374b}
+*{box-sizing:border-box}body{margin:0;background:#f5f9fd;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e9b80d;outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:24px 24px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+
+
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #e9f0f7}
+.hero{background:linear-gradient(120deg,#102f5a 0%,#286fc4 78%,#3a91e6 100%);border-radius:28px;color:#fff;padding:36px;position:relative;overflow:hidden;box-shadow:0 10px 0 #dcebf9}
+
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff24;border:1px solid #ffffff44;padding:5px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,49px);letter-spacing:-.035em;line-height:1.1;margin:16px 0 12px;max-width:680px}
+.hero p{margin:0;max-width:670px;color:#eaf4ff;font-size:16px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap}.hero-chip{border:1px solid #ffffff50;background:#ffffff17;border-radius:999px;padding:6px 11px;font-weight:700;font-size:13px}
+.action{border:0;border-radius:14px;background:var(--yellow);color:var(--navy);padding:13px 20px;font-weight:900;box-shadow:0 4px 0 #b78d1c;transition:transform .15s}
+.action:hover{transform:translateY(-2px)}.action.secondary{background:#fff;box-shadow:0 4px 0 #dce8f3;border:1px solid var(--line)}.action:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.section-head{margin:36px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}.section-head h2{margin:0;font-size:22px}.subtle{color:var(--muted);font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.level-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 5px 0 #e5eef7;transition:transform .15s,border-color .15s;display:flex;flex-direction:column;min-height:212px}
+.level-card:hover{transform:translateY(-3px);border-color:#86b9f0}
+.level-top{display:flex;justify-content:space-between;align-items:center}.level-badge{width:56px;height:56px;border-radius:16px;background:#e6f2ff;color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:950}
+.level-card[data-level="A2"] .level-badge{background:#d7eeff}.level-card[data-level="B1"] .level-badge{background:#bfe1ff}.level-card[data-level="B2"] .level-badge{background:#9fcbfa}.level-card[data-level="C1"] .level-badge{background:#518ed9;color:#fff}.level-card[data-level="C2"] .level-badge{background:#102f5a;color:#fff}
+.level-card h3{margin:15px 0 2px;font-size:19px}.level-card p{color:var(--muted);margin:0 0 16px;font-size:14px;flex:1}
+.level-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-weight:800;font-size:13px;color:var(--blue)}
+.progress-track{height:7px;border-radius:10px;background:#e6eef7;margin-top:10px;overflow:hidden}.progress-fill{height:100%;background:var(--yellow);border-radius:10px;transition:width .3s}
+.quiz-shell{max-width:800px;margin:28px auto 0}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.back{background:none;border:0;color:var(--navy);font-weight:800;padding:8px 0}
+.progress-meta{font-weight:800;color:var(--muted);font-size:14px}.quiz-progress{height:11px;background:#dbe9f6;border-radius:20px;overflow:hidden;margin-bottom:18px}.quiz-progress div{height:100%;background:linear-gradient(90deg,#f4c93d,#ffdf73);border-radius:20px;transition:width .25s}
+.question-card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 7px 0 #e3edf7}
+.question-kind{display:inline-flex;border-radius:999px;background:var(--sky);color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:6px 11px}
+.question-card h2{font-size:clamp(23px,3.5vw,31px);line-height:1.25;margin:16px 0 8px;letter-spacing:-.025em}
+.question-hint{color:var(--muted);margin:0 0 22px;font-size:14px}
+.options{display:grid;gap:11px}
+.option{display:flex;gap:12px;align-items:center;text-align:left;padding:15px 16px;border:2px solid #d8e6f4;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;min-height:62px;transition:background .15s,border-color .15s}
+.option:hover:not(:disabled){border-color:var(--blue);background:#f4f9ff}.option:disabled{cursor:default}
+.option-letter{display:grid;place-items:center;width:28px;height:28px;border:1px solid #bdd4ec;border-radius:9px;flex:none;color:#557a9d;font-size:12px;font-weight:900}
+.option.correct{background:#e9f8f1;border-color:#2f9b74;color:#116345}.option.wrong{background:#fff0f1;border-color:#d45b69;color:#a52e3d}
+.feedback{display:none;margin-top:19px;padding:15px 17px;border-radius:15px;font-size:14px}
+.feedback.show{display:block}.feedback.good{background:#e9f8f1;color:#116345}.feedback.bad{background:#fff0f1;color:#a52e3d}
+.feedback strong{display:block;font-size:16px;margin-bottom:4px}.feedback .example{margin-top:8px;font-style:italic}
+.quiz-actions{display:flex;justify-content:flex-end;margin-top:22px;gap:12px}
+.result{text-align:center;background:#fff;border:2px solid var(--line);border-radius:25px;padding:35px 26px;box-shadow:0 7px 0 #e3edf7}.result h2{font-size:31px;margin:10px 0}.result.perfect{background:linear-gradient(155deg,#fff 0%,#eaf4ff 100%);border-color:#77b2f0;box-shadow:0 8px 0 #d4e9ff}.well-done-icon{display:none;font-size:64px;line-height:1.2;margin:5px 0 15px}.result.perfect .well-done-icon{display:block}.result.perfect h2{font-size:clamp(32px,6vw,48px);color:var(--navy)}.result.perfect .question-kind{background:#d5eaff;color:#165a9c}.result p{color:var(--muted)}.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.review{margin:26px auto 0;max-width:800px}.review h3{margin-bottom:10px}.review details{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px}.review summary{font-weight:800;cursor:pointer}.review p{margin:6px 0;color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+@media(max-width:800px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px}.wrap{padding:18px 15px 55px}}
+@media(max-width:520px){header{align-items:flex-start}.levels{grid-template-columns:1fr}.level-card{min-height:175px}.question-card{padding:21px}.hero{padding:24px}.hero-bottom{align-items:flex-start}.result-actions .action{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="home">
+<div class="hero">
+<span class="eyebrow">English learning · A1 to C2</span>
+<h1>Phrasal Verb Quest</h1>
+<p>Learn the expressions English speakers use every day. Choose your level, answer 10 unique questions and build your vocabulary one phrase at a time.</p>
+<div class="hero-bottom"><div class="hero-chips"><span class="hero-chip">6 levels</span><span class="hero-chip">10 phrasal verbs each</span><span class="hero-chip">60 total</span></div></div>
+</div>
+<div class="section-head"><h2>Choose your level</h2><span class="subtle">Select any level to begin</span></div>
+<div class="levels" id="levelCards"></div>
+</section>
+<section id="quiz" class="hidden" aria-live="polite">
+<div class="quiz-shell">
+<div class="quiz-top"><button class="back" id="backButton">← All levels</button><span class="progress-meta" id="quizMeta"></span></div>
+<div class="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="quizProgress"><div id="progressFill" style="width:0%"></div></div>
+<div class="question-card">
+<span class="question-kind" id="questionKind">Vocabulary</span>
+<h2 id="questionTitle"></h2><p class="question-hint" id="questionHint"></p>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div class="quiz-actions"><button class="action hidden" id="nextButton">Next question →</button></div>
+</div></div>
+</section>
+<section id="results" class="hidden">
+<div class="quiz-shell">
+<div class="result" id="resultCard">
+<div class="well-done-icon" aria-hidden="true">🎉 🏆 🎉</div>
+<span class="question-kind" id="resultLevel"></span>
+<h2 id="resultTitle">Level complete!</h2>
+
+<p id="resultMessage"></p>
+<div class="result-actions"><button class="action secondary" id="repeatButton">↻ Repeat level</button><button class="action" id="nextLevelButton">Next level →</button><button class="action secondary" id="allLevelsButton">All levels</button></div>
+</div>
+<div class="review"><h3>Review the 10 phrasal verbs</h3><div id="reviewList"></div></div>
+</div>
+</section>
+</div>
+<script>
+const BANK={"A1": [{"verb": "get up", "meaning": "leave your bed after sleeping", "example": "I get up at seven every morning."}, {"verb": "wake up", "meaning": "stop sleeping", "example": "I wake up when my alarm rings."}, {"verb": "sit down", "meaning": "move into a sitting position", "example": "Please sit down on this chair."}, {"verb": "stand up", "meaning": "rise to your feet", "example": "Everyone should stand up when the teacher enters."}, {"verb": "come in", "meaning": "enter a room or building", "example": "Please come in and close the door."}, {"verb": "go out", "meaning": "leave your home to do something", "example": "We go out on Saturday evenings."}, {"verb": "turn on", "meaning": "make a light or machine start working", "example": "Please turn on the lamp."}, {"verb": "turn off", "meaning": "make a light or machine stop working", "example": "Remember to turn off the TV."}, {"verb": "put on", "meaning": "dress yourself in an item of clothing", "example": "Put on your coat; it is cold."}, {"verb": "take off", "meaning": "remove an item of clothing", "example": "Take off your shoes at the door."}], "A2": [{"verb": "look for", "meaning": "try to find someone or something", "example": "I am looking for my keys."}, {"verb": "look after", "meaning": "take care of someone or something", "example": "She looks after her little brother."}, {"verb": "pick up", "meaning": "lift something from a surface", "example": "Please pick up the paper from the floor."}, {"verb": "put away", "meaning": "return something to its proper place", "example": "Put away your toys before dinner."}, {"verb": "try on", "meaning": "put on clothing to check whether it fits", "example": "Can I try on these jeans?"}, {"verb": "give back", "meaning": "return something to its owner", "example": "Please give back the book tomorrow."}, {"verb": "find out", "meaning": "discover information", "example": "I need to find out the train time."}, {"verb": "write down", "meaning": "record information in writing", "example": "Write down the address so you remember it."}, {"verb": "throw away", "meaning": "put something in the rubbish because it is no longer wanted", "example": "Do not throw away that old photo."}, {"verb": "come back", "meaning": "return to a place", "example": "Come back before six o'clock."}], "B1": [{"verb": "give up", "meaning": "stop trying to do something", "example": "Do not give up after one difficult lesson."}, {"verb": "carry on", "meaning": "continue doing something", "example": "She carried on working despite the noise."}, {"verb": "run out of", "meaning": "use all of something so that none remains", "example": "We have run out of milk."}, {"verb": "get along with", "meaning": "have a friendly relationship with someone", "example": "I get along with my classmates."}, {"verb": "look forward to", "meaning": "feel happy about something that will happen", "example": "I look forward to the holidays."}, {"verb": "put off", "meaning": "delay something until later", "example": "They put off the meeting until Friday."}, {"verb": "set up", "meaning": "establish or arrange something", "example": "We set up a study group."}, {"verb": "take up", "meaning": "start a new hobby or activity", "example": "He took up swimming last year."}, {"verb": "work out", "meaning": "find a solution by thinking or calculating", "example": "Can you work out the answer?"}, {"verb": "turn down", "meaning": "reject an offer or request", "example": "She turned down the job offer."}], "B2": [{"verb": "bring up", "meaning": "introduce a topic for discussion", "example": "He brought up the budget during the meeting."}, {"verb": "come across", "meaning": "find or meet something by chance", "example": "I came across an old photograph."}, {"verb": "get over", "meaning": "recover from a difficult experience", "example": "It took her months to get over the disappointment."}, {"verb": "put up with", "meaning": "tolerate something unpleasant", "example": "I cannot put up with that noise."}, {"verb": "look into", "meaning": "investigate a situation", "example": "The manager will look into the complaint."}, {"verb": "back up", "meaning": "support a claim with evidence", "example": "You need to back up your argument with facts."}, {"verb": "break down", "meaning": "stop functioning because of a mechanical fault", "example": "Our car broke down on the motorway."}, {"verb": "sort out", "meaning": "resolve a problem or confusion", "example": "Let's sort out the booking problem."}, {"verb": "take over", "meaning": "gain control or responsibility from someone else", "example": "A new director will take over next month."}, {"verb": "point out", "meaning": "draw attention to a fact or detail", "example": "She pointed out an error in the report."}], "C1": [{"verb": "phase out", "meaning": "gradually stop using or providing something", "example": "The company will phase out the old software."}, {"verb": "rule out", "meaning": "decide that something is not possible", "example": "Doctors have ruled out an infection."}, {"verb": "brush up on", "meaning": "improve a skill by reviewing it", "example": "I need to brush up on my French."}, {"verb": "come up against", "meaning": "face a difficulty or opposition", "example": "The proposal came up against strong resistance."}, {"verb": "follow through on", "meaning": "complete something you promised or planned", "example": "They failed to follow through on their commitments."}, {"verb": "zero in on", "meaning": "focus attention very precisely on something", "example": "The investigation zeroed in on one transaction."}, {"verb": "play down", "meaning": "make something seem less important or serious", "example": "The spokesperson played down the risks."}, {"verb": "single out", "meaning": "choose one person or thing for special attention", "example": "The coach singled out her performance for praise."}, {"verb": "iron out", "meaning": "resolve small difficulties or disagreements", "example": "We need to iron out the remaining details."}, {"verb": "fall back on", "meaning": "use something as an alternative when needed", "example": "She can fall back on her savings."}], "C2": [{"verb": "bear out", "meaning": "confirm that a statement or theory is true", "example": "The findings bear out the original hypothesis."}, {"verb": "flesh out", "meaning": "add detail to an idea or plan", "example": "The author needs to flesh out the final chapter."}, {"verb": "eke out", "meaning": "obtain or achieve something with great difficulty", "example": "They eked out a narrow victory."}, {"verb": "ferret out", "meaning": "discover information through persistent searching", "example": "The journalist ferreted out the hidden documents."}, {"verb": "gloss over", "meaning": "avoid discussing an unpleasant detail", "example": "The report glossed over several major failures."}, {"verb": "hedge against", "meaning": "protect yourself against a possible risk", "example": "The firm hedged against currency fluctuations."}, {"verb": "mull over", "meaning": "think carefully about something over time", "example": "She mulled over the offer for several days."}, {"verb": "peter out", "meaning": "gradually become weaker and eventually stop", "example": "The applause slowly petered out."}, {"verb": "sift through", "meaning": "examine a large amount of information carefully", "example": "Analysts sifted through thousands of records."}, {"verb": "weigh up", "meaning": "carefully compare different considerations before deciding", "example": "We must weigh up the benefits and drawbacks."}]};
+const LEVELS=Object.keys(BANK);
+const LEVEL_TITLES={A1:"First Steps",A2:"Everyday English",B1:"Getting Confident",B2:"Natural Conversation",C1:"Advanced Expression",C2:"Mastery & Nuance"};
+const $=id=>document.getElementById(id);
+// Always start fresh when this page is opened or reloaded.
+const storeKey="eslconnect.phrasalquest.v1";
+try { localStorage.removeItem(storeKey); } catch (e) {}
+const state={completed:{},attempts:{}};
+let currentLevel=null,questions=[],index=0,answered=false,allCorrect=true;
+function save(){ /* Progress is intentionally session-only and resets on reload. */ }
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function show(id){["home","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"instant"})}
+function renderLevels(){
+$("levelCards").innerHTML=LEVELS.map((level,i)=>{
+const done=Boolean(state.completed[level]);
+return `<button class="level-card" data-level="${level}" aria-label="Start ${level} phrasal verb quiz">
+<div class="level-top"><span class="level-badge">${level}</span><span style="font-size:13px;font-weight:900;color:${done?'#157a57':'#6e8aaa'}">${done?'✓ Completed':'10 questions'}</span></div>
+<h3>${LEVEL_TITLES[level]}</h3><p>${["Simple actions and everyday routines.","Common expressions for daily life.","Useful phrases for work and conversation.","More flexible and idiomatic language.","Precise phrases for advanced discussion.","Subtle expressions and sophisticated meanings."][i]}</p>
+<div class="level-foot"><span>${done?'Play again':'Start learning'}</span><span>→</span></div>
+<div class="progress-track"><div class="progress-fill" style="width:${done?'100':'0'}%"></div></div>
+</button>`}).join("");
+$("levelCards").querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>startQuiz(btn.dataset.level)));
+}
+function buildQuestions(level,attempt){
+const items=BANK[level];
+return shuffle(items.map((item,i)=>{
+  // Two complementary question forms; a replay changes the prompt type.
+  const mode=(i+attempt)%2;
+  const distractors=shuffle(items.filter(x=>x.verb!==item.verb)).slice(0,3);
+  return {item,mode,correct:mode===0?item.meaning:item.verb,
+    options:shuffle([mode===0?item.meaning:item.verb,...distractors.map(x=>mode===0?x.meaning:x.verb)]),
+    title:mode===0?`What does “${item.verb}” mean?`:`Which phrasal verb means “${item.meaning}”?`,
+    kind:mode===0?"Choose the meaning":"Choose the phrasal verb"
+  };
+}));
+}
+function startQuiz(level){
+if(!BANK[level])return;
+currentLevel=level;index=0;answered=false;allCorrect=true;
+const attempt=state.attempts[level]||0;state.attempts[level]=attempt+1;save();
+questions=buildQuestions(level,attempt);
+show("quiz");renderQuestion();
+}
+function renderQuestion(){
+answered=false;
+const q=questions[index];
+$("quizMeta").textContent=`${currentLevel} · Question ${index+1} of 10`;
+$("quizProgress").setAttribute("aria-valuenow",String(index));
+$("progressFill").style.width=`${index*10}%`;
+$("questionKind").textContent=q.kind;
+$("questionTitle").textContent=q.title;
+$("questionHint").textContent="Select the one correct answer.";
+$("options").innerHTML="";
+q.options.forEach((opt,i)=>{
+const btn=document.createElement("button");
+btn.className="option";btn.type="button";
+btn.innerHTML=`<span class="option-letter">${"ABCD"[i]}</span><span>${esc(opt)}</span>`;
+btn.addEventListener("click",()=>chooseAnswer(opt,btn));
+$("options").appendChild(btn);
+});
+$("feedback").className="feedback";$("feedback").innerHTML="";
+$("nextButton").classList.add("hidden");
+}
+function chooseAnswer(value,clicked){
+if(answered)return;
+answered=true;
+const q=questions[index],correct=value===q.correct;
+if(!correct)allCorrect=false;
+$("options").querySelectorAll("button").forEach(btn=>{
+btn.disabled=true;
+const value=btn.lastElementChild.textContent;
+if(value===q.correct)btn.classList.add("correct");
+else if(btn===clicked)btn.classList.add("wrong");
+});
+$("feedback").className=`feedback show ${correct?"good":"bad"}`;
+$("feedback").innerHTML=`<strong>${correct?"Correct!":"Not quite — here's the answer."}</strong>
+<div><b>${esc(q.item.verb)}</b> means ${esc(q.item.meaning)}.</div><div class="example">“${esc(q.item.example)}”</div>`;
+$("nextButton").textContent=index===9?"See results →":"Next question →";
+$("nextButton").classList.remove("hidden");
+}
+function finishQuiz(){
+state.completed[currentLevel]=true;save();
+show("results");
+$("resultLevel").textContent=currentLevel+" · "+LEVEL_TITLES[currentLevel];
+$("resultCard").classList.toggle("perfect",allCorrect);
+$("resultTitle").textContent=allCorrect?"Well done!":"Level complete!";
+$("resultMessage").textContent=allCorrect?"Amazing work! You answered all 10 questions correctly — 100% correct! You have mastered this level. Ready for the next challenge?":"You have reviewed all 10 phrasal verbs. Repeat this level for more practice, or move on to the next one.";
+$("nextLevelButton").classList.toggle("hidden",LEVELS.indexOf(currentLevel)===LEVELS.length-1);
+$("reviewList").innerHTML=BANK[currentLevel].map(item=>`<details><summary>${esc(item.verb)}</summary><p><b>Meaning:</b> ${esc(item.meaning)}</p><p><b>Example:</b> ${esc(item.example)}</p></details>`).join("");
+renderLevels();
+}
+$("nextButton").addEventListener("click",()=>{if(!answered)return;if(index===9)finishQuiz();else{index++;renderQuestion()}});
+$("backButton").addEventListener("click",()=>{show("home");renderLevels()});
+$("repeatButton").addEventListener("click",()=>startQuiz(currentLevel));
+$("nextLevelButton").addEventListener("click",()=>{const next=LEVELS[LEVELS.indexOf(currentLevel)+1];if(next)startQuiz(next)});
+$("allLevelsButton").addEventListener("click",()=>{renderLevels();show("home")});
+renderLevels();
+show("home");
+</script>
+</body>
+</html>
