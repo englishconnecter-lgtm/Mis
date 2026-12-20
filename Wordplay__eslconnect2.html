@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pick a category and reveal an English clue. Twenty questions from A2 to C2.">
+<title>Wordplay — ESL Connect</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--panel:#f8f6fa;--border:#877c93;--ink:#211a29;--muted:#554b60;--focus:#573579;--gold:#ffda76;font-family:system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);min-height:100vh}
+main{width:min(1120px,100%);margin:auto;padding:clamp(20px,4.5vw,60px)}
+h1,p,h2{margin:0}
+.brand{display:flex;align-items:center;gap:clamp(10px,2vw,20px);margin-bottom:16px}
+.brand img{width:clamp(48px,8vw,82px);height:auto;flex:none;display:block;border-radius:8%}
+.brand h1{margin:0}
+@media(max-width:370px){.brand h1{font-size:3.1rem}}
+header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+h1{font-size:clamp(3.6rem,9vw,7.1rem);line-height:.95;letter-spacing:-.085em;font-weight:900;color:var(--ink);margin:0 0 16px}
+.intro{color:var(--muted);max-width:40ch}
+.scoreboard{border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:24px;background:var(--panel)}
+.scoreboard-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.player-setup,.turn-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.player-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.player-card{display:grid;gap:7px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.player-card.current{border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.player-card input{width:100%;min-width:0}
+.player-card output{color:var(--focus);font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.player-setup input{width:4.5rem}
+.turn-control{margin:0 0 12px}
+.turn-control select{max-width:min(100%,20rem)}
+input,select{color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font:inherit}
+input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.boardbar span,.level span,.question-player{color:var(--muted);font-size:.875rem}
+.question-player{margin-top:5px;overflow-wrap:anywhere}
+#player-count-hint{margin:0 0 10px}
+.boardbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 12px}
+h2{font-size:1.2rem}
+.boardbar div{display:flex;align-items:center;gap:16px}
+button{color:var(--ink);background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{cursor:default;color:var(--muted);background:#efedf2}
+.board{display:grid;grid-template-columns:74px repeat(5,minmax(0,1fr));gap:8px}
+.cat{display:grid;place-items:center;text-align:center;padding:12px 4px;min-height:52px;color:#221b2c;background:var(--accent);border-radius:14px;font-weight:850;font-size:clamp(.74rem,1.8vw,1.03rem);line-height:1.12;overflow-wrap:anywhere}
+.level{display:grid;align-content:center;justify-items:start;gap:2px}
+.level strong{font-size:1.22rem}
+.tile{min-height:clamp(62px,9vw,93px);padding:4px;color:var(--ink);background:var(--bg);border-top:5px solid var(--accent);font-size:clamp(1.18rem,3.8vw,2.4rem);font-weight:850;letter-spacing:-.06em;transition:background .15s,transform .15s}
+.tile:not(:disabled):hover{background:#f0ebf5;transform:translateY(-2px)}
+.tile:disabled{color:var(--muted);font-size:1.25rem;background:#efedf2;border-top-color:var(--border)}
+.tile[data-result="correct"]{color:#176247}
+.summary{margin-top:16px;padding:16px 20px;border-radius:14px;background:var(--panel);color:var(--ink);font-weight:700}
+dialog{border:1px solid var(--border);border-radius:26px;background:var(--bg);color:var(--ink);width:min(620px,calc(100% - 24px));padding:clamp(19px,4.6vw,36px);max-height:calc(100% - 24px)}
+dialog::backdrop{background:#211a296e}
+.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.meta{color:var(--focus);font-size:.9rem;font-weight:800}
+.prompt{font-size:clamp(1.35rem,4vw,2rem);line-height:1.26;margin-bottom:20px}
+.answer{border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:var(--panel);padding:13px 15px;margin-bottom:18px}
+.answer strong{display:block;color:var(--ink);font-size:1.17rem;margin-bottom:5px}
+.answer p{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.primary{color:#211824;background:var(--gold);border-color:#8b6a1e}
+.close{line-height:1;padding:8px 11px;font-size:1.3rem}
+.reset-text{margin:14px 0 20px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ main{padding:22px 10px 24px}
+ header{align-items:center;margin-bottom:24px;gap:14px}
+ .board{grid-template-columns:33px repeat(5,minmax(0,1fr));gap:4px}
+ .cat,.tile{border-radius:8px}
+ .level span{display:none}
+ .level strong{font-size:1rem}
+ .boardbar div{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand"><img src="data:image/webp;base64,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" width="174" height="173" alt="ESL Connect"><h1>Wordplay</h1></div><p class="intro">Pick a point tile to reveal an English question. Answer aloud, then check your answer.</p></div>
+</header>
+<section class="scoreboard" aria-labelledby="scoreboard-title">
+<div class="scoreboard-top">
+<h2 id="scoreboard-title">Scoreboard</h2>
+<form id="player-setup" class="player-setup">
+<label for="player-count">Number of players</label>
+<input type="number" id="player-count" min="1" max="20" step="1" value="1" required aria-describedby="player-count-hint">
+<button id="apply-players" type="submit">Set players</button>
+</form>
+</div>
+<p id="player-count-hint" class="question-player" hidden>Restart the round to change the number of players.</p>
+<div class="player-list" id="player-list"></div>
+</section>
+<section aria-labelledby="board-title">
+<div class="boardbar"><h2 id="board-title">Quiz board</h2><div><span id="progress" role="status">0 / 20 played</span><button id="restart" type="button" disabled>Restart</button></div></div>
+<div class="turn-control"><label for="question-player">Question for</label><select id="question-player" aria-describedby="turn-hint"></select><span id="turn-hint" class="question-player">Turns rotate. Choose a player here to change the order.</span></div>
+<div class="board" id="board"></div>
+<p class="summary" id="summary" role="status" hidden></p>
+</section>
+</main>
+<dialog id="clue" aria-labelledby="question">
+<div class="dialog-top"><div><p class="meta" id="meta"></p><p class="question-player" id="clue-player"></p></div><button class="close" type="button" id="close" aria-label="Return to the board">×</button></div>
+<h2 class="prompt" id="question"></h2>
+<div class="answer" id="answer" hidden><strong id="solution"></strong><p id="explanation"></p></div>
+<div class="actions">
+<button type="button" class="primary" id="reveal">Reveal answer</button>
+<button type="button" id="skip">Skip question</button>
+<button type="button" class="primary" id="correct" hidden></button>
+<button type="button" id="incorrect" hidden>Incorrect</button>
+</div>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+<h2 id="reset-title">Restart the game?</h2>
+<p class="reset-text">This clears all scores and reopens all 20 questions. Player names are kept.</p>
+<form method="dialog" class="actions">
+<button type="submit" value="cancel" autofocus>Keep playing</button>
+<button type="submit" class="primary" value="restart">Restart game</button>
+</form>
+</dialog>
+<script>
+const levels = [
+  {name: "A2", label: "Easy", points: 100},
+  {name: "B1", label: "Medium", points: 200},
+  {name: "B2", label: "Hard", points: 300},
+  {name: "C2", label: "Expert", points: 400}
+];
+const categories = [
+  {name: "Grammar", color: "#ffda76", clues: [
+    ["Complete the question with one word. “How ___ apples are in the bag?”", "many", "Use “many” with plural countable nouns such as “apples”."],
+    ["Use the present perfect form of “know”. “I ___ Maya since we were six.”", "have known", "Use the present perfect with “since” for a situation that began in the past and continues now."],
+    ["Rewrite using “wish” to express a regret about the past. “I didn’t take your advice.”", "I wish I had taken your advice.", "Wish + past perfect expresses a regret about something that already happened."],
+    ["Rewrite as one sentence beginning with “Much as”. “I admire her work greatly. I cannot endorse this proposal.”", "Much as I admire her work, I cannot endorse this proposal.", "“Much as” introduces a concession. It means “although I admire her work a great deal” here."]
+  ]},
+  {name: "Vocabulary", color: "#ffa797", clues: [
+    ["What do you call a person who works in a restaurant and brings food to your table?", "a waiter, waitress or server", "All three words can refer to a person who serves customers in a restaurant."],
+    ["What adjective beginning with “a” describes something you have enough money to buy?", "affordable", "An affordable product or service is within your budget."],
+    ["What adjective beginning with “r” describes someone who is unwilling or hesitant to do something?", "reluctant", "“She was reluctant to speak” means she hesitated or did not want to speak."],
+    ["What adjective beginning with “t” describes someone who says very little and is habitually reserved in conversation?", "taciturn", "A taciturn person tends to remain quiet and speak very little."]
+  ]},
+  {name: "Phrasal Verbs", color: "#8ce6cb", clues: [
+    ["Complete the sentence. “Please turn ___ the lights before you leave the room.”", "off", "To “turn off” a light is to make it stop shining."],
+    ["Complete with one particle. “We had to put ___ the picnic until next Sunday because of the rain.”", "off", "To “put off” an event is to delay it until a later time."],
+    ["Complete the phrasal verb meaning “mention”. “I wanted to bring the issue ___ at the meeting.”", "up", "To “bring up” an issue is to introduce it into a conversation."],
+    ["Complete the two particles in the phrasal verb meaning “evade an obligation”. “They tried to wriggle ___ ___ paying the cancellation fee.”", "out of", "To “wriggle out of” an obligation means to avoid doing something you are expected or required to do."]
+  ]},
+  {name: "Collocations", color: "#cdb5ff", clues: [
+    ["Complete with “do” or “make”. “I always ___ my homework before dinner.”", "do", "The usual combination is “do your homework”."],
+    ["Choose the natural combination. “Strong rain” or “heavy rain”?", "heavy rain", "English typically uses “heavy” to describe intense rain."],
+    ["Complete with the past simple of “draw” or “take”. “The researchers ___ a conclusion from the data.”", "drew", "The collocation is “draw a conclusion”. Here the past form fits the sentence."],
+    ["Complete with the verb beginning with “s” that means to disprove something definitively. “The new evidence helped to ___ the myth once and for all.”", "scotch", "To “scotch a myth” is to put an end to a false belief. “Scotch a rumour” is another common combination."]
+  ]},
+  {name: "Everyday English", color: "#a5d5ff", clues: [
+    ["Someone says, “Thank you for your help.” What common reply starts with “You’re”?", "You’re welcome.", "This is a polite way to respond to thanks."],
+    ["Complete the reply with three words. “Sorry I’m late.” “No ___ ___ ___.”", "need to apologise / apologize", "“No need to apologise” reassures the other person. The spelling “apologize” is also accepted."],
+    ["Politely interrupt by completing the expression with one word. “Sorry to j___ in, but may I add something?”", "jump", "“Sorry to jump in” acknowledges that you are interrupting."],
+    ["Complete the phrase with a body part. “That’s a rather generous interpretation, if I may say so.” If the speaker says this with deliberate irony, the remark might be described as “tongue-in-___”.", "cheek", "A tongue-in-cheek remark sounds serious but is intended humorously or ironically."]
+  ]}
+];
+const get = id => document.getElementById(id);
+const board = get("board");
+const dialog = get("clue");
+const resetDialog = get("reset-dialog");
+const playerCount = get("player-count");
+const playerList = get("player-list");
+const questionPlayer = get("question-player");
+const tileEntries = [];
+const results = new Map();
+let players = [];
+let currentPlayer = 0;
+let active = null;
+
+function setPlayerCount(count) {
+  players = Array.from({length: count}, (_, index) => players[index] || {
+    name: `Player ${index + 1}`, score: 0
+  });
+  currentPlayer = Math.min(currentPlayer, count - 1);
+  playerList.replaceChildren();
+  questionPlayer.replaceChildren();
+
+  players.forEach((player, index) => {
+    const defaultName = `Player ${index + 1}`;
+    const card = document.createElement("div");
+    card.className = "player-card";
+    const name = document.createElement("input");
+    name.type = "text";
+    name.maxLength = 30;
+    name.setAttribute("aria-label", `${defaultName} name`);
+    name.value = player.name;
+    const score = document.createElement("output");
+    score.setAttribute("role", "status");
+    const option = new Option(player.name, String(index));
+    name.addEventListener("input", () => {
+      player.name = name.value.trim() || defaultName;
+      option.textContent = player.name;
+      score.setAttribute("aria-label", `${player.name} score`);
+      updateSummary();
+    });
+    name.addEventListener("blur", () => { name.value = player.name; });
+    card.append(name, score);
+    playerList.append(card);
+    questionPlayer.add(option);
+  });
+  updateScoreboard();
+}
+
+function updateScoreboard() {
+  questionPlayer.value = String(currentPlayer);
+  players.forEach((player, index) => {
+    const card = playerList.children[index];
+    card.classList.toggle("current", index === currentPlayer);
+    const score = card.lastElementChild;
+    score.setAttribute("aria-label", `${player.name} score`);
+    score.textContent = `${player.score.toLocaleString("en-GB")} points`;
+  });
+}
+
+function updateSummary() {
+  const summary = get("summary");
+  summary.hidden = results.size < tileEntries.length;
+  if (summary.hidden) return;
+  const highScore = Math.max(...players.map(player => player.score));
+  const points = highScore.toLocaleString("en-GB");
+  const leaders = players.filter(player => player.score === highScore);
+  const names = new Intl.ListFormat("en").format(leaders.map(player => player.name));
+  if (players.length === 1) {
+    summary.textContent = `Round complete. ${names} scored ${points} out of 5,000 points.`;
+  } else {
+    summary.textContent = leaders.length === 1
+      ? `${names} wins with ${points} points.`
+      : `${names} tie with ${points} points each.`;
+  }
+}
+
+function addLabel(className, label, parent = board) {
+  const element = document.createElement(className === "cat" ? "h2" : "div");
+  element.className = className;
+  element.textContent = label;
+  parent.append(element);
+  return element;
+}
+
+function buildBoard() {
+  addLabel("corner", "");
+  categories.forEach(category => {
+    const heading = addLabel("cat", category.name);
+    heading.style.setProperty("--accent", category.color);
+  });
+  levels.forEach((level, row) => {
+    const difficulty = addLabel("level", "");
+    const name = document.createElement("strong");
+    const label = document.createElement("span");
+    name.textContent = level.name;
+    label.textContent = level.label;
+    difficulty.append(name, label);
+
+    categories.forEach(category => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tile";
+      button.style.setProperty("--accent", category.color);
+      const entry = {
+        index: tileEntries.length, category, level, button, clue: category.clues[row]
+      };
+      button.addEventListener("click", () => openClue(entry));
+      tileEntries.push(entry);
+      board.append(button);
+    });
+  });
+}
+
+function updateBoard() {
+  tileEntries.forEach(({index, category, level, button}) => {
+    const result = results.get(index);
+    button.disabled = Boolean(result);
+    button.dataset.result = result || "";
+    button.textContent = {correct: "✓", incorrect: "×", skipped: "–"}[result] || level.points;
+    button.setAttribute("aria-label", `${category.name}, ${level.name}, ${level.points} points${result ? `, ${result}` : ""}`);
+  });
+  get("progress").textContent = `${results.size} / ${tileEntries.length} played`;
+  const hasPlayed = results.size > 0;
+  get("restart").disabled = !hasPlayed;
+  playerCount.disabled = hasPlayed;
+  get("apply-players").disabled = hasPlayed;
+  get("player-count-hint").hidden = !hasPlayed;
+  questionPlayer.disabled = results.size === tileEntries.length;
+  updateScoreboard();
+  updateSummary();
+}
+
+function openClue(entry) {
+  active = {entry, playerIndex: currentPlayer};
+  const {category, level, clue} = entry;
+  dialog.style.setProperty("--accent", category.color);
+  get("meta").textContent = `${category.name} · ${level.name} · ${level.points} points`;
+  get("clue-player").textContent = `Playing for ${players[active.playerIndex].name}`;
+  get("question").textContent = clue[0];
+  get("solution").textContent = clue[1];
+  get("explanation").textContent = clue[2];
+  get("correct").textContent = `Correct +${level.points}`;
+  get("answer").hidden = true;
+  get("correct").hidden = true;
+  get("incorrect").hidden = true;
+  get("reveal").hidden = false;
+  get("skip").hidden = false;
+  dialog.showModal();
+  get("reveal").focus();
+}
+
+function resolveClue(result) {
+  if (!active || results.has(active.entry.index)) return;
+  const {entry, playerIndex} = active;
+  active = null;
+  results.set(entry.index, result);
+  if (result === "correct") players[playerIndex].score += entry.level.points;
+  if (results.size < tileEntries.length) currentPlayer = (playerIndex + 1) % players.length;
+  dialog.close();
+  updateBoard();
+  const next = tileEntries.slice(entry.index + 1).find(tile => !tile.button.disabled)
+    || tileEntries.find(tile => !tile.button.disabled);
+  (next?.button || get("restart")).focus();
+}
+
+get("player-setup").addEventListener("submit", event => {
+  event.preventDefault();
+  if (results.size || !playerCount.checkValidity()) return;
+  setPlayerCount(playerCount.valueAsNumber);
+});
+questionPlayer.addEventListener("change", () => {
+  currentPlayer = Number(questionPlayer.value);
+  updateScoreboard();
+});
+get("reveal").addEventListener("click", () => {
+  get("answer").hidden = false;
+  get("correct").hidden = false;
+  get("incorrect").hidden = false;
+  get("reveal").hidden = true;
+  get("skip").hidden = true;
+  get("correct").focus();
+});
+get("close").addEventListener("click", () => {
+  if (get("answer").hidden) dialog.close();
+  else resolveClue("skipped");
+});
+dialog.addEventListener("cancel", event => {
+  if (!get("answer").hidden) {
+    event.preventDefault();
+    resolveClue("skipped");
+  }
+});
+get("correct").addEventListener("click", () => resolveClue("correct"));
+get("incorrect").addEventListener("click", () => resolveClue("incorrect"));
+get("skip").addEventListener("click", () => resolveClue("skipped"));
+get("restart").addEventListener("click", () => resetDialog.showModal());
+resetDialog.addEventListener("close", () => {
+  if (resetDialog.returnValue !== "restart") return;
+  resetDialog.returnValue = "";
+  results.clear();
+  players.forEach(player => { player.score = 0; });
+  currentPlayer = 0;
+  updateBoard();
+  tileEntries[0].button.focus();
+});
+
+buildBoard();
+setPlayerCount(1);
+updateBoard();
+</script>
+</body>
+</html>
